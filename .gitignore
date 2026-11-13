@@ -1,0 +1,46 @@
+# Videos pesados — hospedados direto no S3, fora do git
+assets/videos/
+
+# Book de impressao (~153 MB) — material de referencia, nao versionar
+assets/BOOK-PRINT.pdf
+*.pdf
+
+# Lixo do Windows Explorer
+Thumbs.db
+
+# Plantas originais (>100 MB cada) — so no S3; no git ficam thumbs/ e large/
+assets/PLANTAS HUMANIZADAS/**/*.png
+!assets/PLANTAS HUMANIZADAS/PAVIMENTOS/
+!assets/PLANTAS HUMANIZADAS/PAVIMENTOS/*.png
+assets/IMAGENS/*.png
+
+# Video 3D (~320 MB) — so no S3
+assets/VIDEO/
+
+# Panoramas 360 originais (~16 MB cada) — so no S3; no git ficam 360/web/ e thumbs/360/
+assets/360/*.png
+
+# Originais JPG (10-36 MB cada) — so no S3; no git ficam thumbs/ e large/
+assets/IMAGENS/*.jpg
+assets/PLANTAS/*.jpg
+
+# Fonte das obras (todos os projetos) — nao publicar; so o obras.html (Symmetry) sobe
+/obras/
+
+# Imagens/videos nao sobem para o GitHub (ficam so no S3)
+assets/**/*.png
+assets/**/*.jpg
+assets/**/*.jpeg
+assets/**/*.webp
+assets/*.png
+.claude/
+
+# Plantas originais em TIFF (50-110 MB cada) — so no S3/local; o web usa os .jpg gerados a partir delas
+assets/**/*.tif
+assets/**/*.tiff
+
+# Exceção: logo do empreendimento (pequeno, necessário no repositório)
+!assets/logo.png
+
+# Planilha de progresso de todos os projetos (dados de outras obras) — nao publicar
+PROGRESSO-OBRAS-TODOS.html

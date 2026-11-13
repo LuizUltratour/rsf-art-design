@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Diferenciais — LIV</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      /* LIV — primária #12100B · secundária #A27560 · terciária #FFFFFF */
+      --bg: #12100B;
+      --surface: #1C1913;
+      --accent: #A27560;
+      --accent-light: #C9A08B;
+      --text: #FFFFFF;
+      --text-soft: rgba(255,255,255,0.68);
+      --line: rgba(162,117,96,0.45);
+      --font-serif: 'Cormorant Garamond', Georgia, serif;
+      --font-sans: 'Inter', system-ui, sans-serif;
+      --ease: cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      overflow: hidden;
+      height: 100vh;
+    }
+
+    /* ── SCROLL CONTAINER ── */
+    #wrap {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%;
+      will-change: transform;
+    }
+
+    section { padding: clamp(56px, 9vw, 120px) clamp(20px, 7vw, 120px); max-width: 1400px; margin: 0 auto; }
+    .eyebrow { font-size: 11px; font-weight: 500; letter-spacing: 0.32em; text-transform: uppercase; color: var(--accent); margin-bottom: 18px; }
+    h1, h2 { font-family: var(--font-serif); font-weight: 300; line-height: 1.12; letter-spacing: 0.01em; }
+    h2 { font-size: clamp(30px, 4vw, 54px); margin-bottom: clamp(24px, 3vw, 44px); }
+    .rule { width: 64px; height: 1px; background: var(--accent); margin: 0 0 clamp(24px, 3vw, 40px); }
+
+    /* ── HERO ── */
+    #hero {
+      position: relative; max-width: none; padding: 0;
+      min-height: 100vh; display: flex; align-items: center; justify-content: center; text-align: center;
+      background: #000 center/cover no-repeat url(assets/large/fachada/portaria.jpg);
+    }
+    #hero::before { content: ''; position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(18,16,11,0.78) 0%, rgba(18,16,11,0.62) 45%, rgba(18,16,11,0.97) 100%); }
+    .hero-in { position: relative; padding: 24px; }
+    .hero-in img { display: block; height: clamp(90px, 14vw, 190px); width: auto; margin: 0 auto clamp(18px, 3vw, 36px); }
+    .hero-sub { font-family: var(--font-serif); font-size: clamp(14px, 1.6vw, 20px); letter-spacing: 0.5em; text-transform: uppercase; color: var(--text); margin-bottom: clamp(30px, 5vw, 60px); padding-left: 0.5em; }
+    .hero-tag { font-size: 12px; letter-spacing: 0.34em; text-transform: uppercase; color: var(--accent-light); }
+
+    /* ── CONCEITO ── */
+    .concept { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(24px, 5vw, 80px); align-items: start; }
+    .concept h2 { margin-bottom: 0; }
+    .concept ul { list-style: none; }
+    .concept li { font-family: var(--font-serif); font-size: clamp(20px, 2vw, 28px); line-height: 1.35; padding: 18px 0; border-top: 1px solid var(--line); color: var(--text); }
+    .concept li:last-child { border-bottom: 1px solid var(--line); }
+
+    /* ── LOCALIZAÇÃO ── */
+    .addr { font-size: 14px; letter-spacing: 0.06em; color: var(--text-soft); margin: -20px 0 36px; }
+    .poi { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 clamp(20px, 4vw, 56px); }
+    .poi-item { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 15px 0; border-bottom: 1px solid var(--line); }
+    .poi-item b { font-weight: 500; font-size: 14px; letter-spacing: 0.02em; }
+    .poi-item span { font-size: 12.5px; color: var(--accent-light); white-space: nowrap; letter-spacing: 0.04em; }
+    .note { margin-top: 22px; font-size: 11px; letter-spacing: 0.05em; color: var(--text-soft); }
+
+    /* ── LAZER ── */
+    .cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(20px, 3vw, 48px); }
+    .card { background: var(--surface); border-top: 2px solid var(--accent); padding: clamp(22px, 2.6vw, 38px); }
+    .card h3 { font-family: var(--font-serif); font-weight: 400; font-size: clamp(22px, 2.2vw, 30px); margin-bottom: 4px; }
+    .card .sub { font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--accent); margin-bottom: 20px; }
+    .card ol { list-style: none; counter-reset: n; }
+    .card li { counter-increment: n; display: flex; gap: 14px; font-size: 14px; line-height: 1.4; padding: 8px 0; color: var(--text); }
+    .card li::before { content: counter(n, decimal-leading-zero); flex: none; width: 24px; font-size: 11px; font-weight: 500; letter-spacing: 0.06em; color: var(--accent); padding-top: 2px; }
+    .card ol[start] { counter-reset: n calc(var(--start) - 1); }
+
+    /* ── PLANTAS ── */
+    .units { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(14px, 2vw, 28px); }
+    .unit { border: 1px solid var(--line); padding: 26px 24px; }
+    .unit .m2 { font-variant-numeric: lining-nums; font-family: var(--font-serif); font-size: clamp(38px, 4vw, 58px); font-weight: 300; line-height: 1; }
+    .unit .m2 sup { font-size: 0.4em; vertical-align: super; letter-spacing: 0.04em; }
+    .unit .kind { font-size: 11px; letter-spacing: 0.24em; text-transform: uppercase; color: var(--accent); margin: 10px 0 14px; }
+    .unit p { font-size: 13px; line-height: 1.55; color: var(--text-soft); }
+
+    /* ── EQUIPE / LEGAL ── */
+    .legal { background: var(--surface); max-width: none; }
+    .legal-in { max-width: 1200px; margin: 0 auto; }
+    .legal .brand { display: flex; align-items: center; gap: 18px; margin-bottom: 26px; }
+    .legal .brand img { height: 96px; width: auto; }
+    .legal .brand span { font-size: 11px; letter-spacing: 0.3em; text-transform: uppercase; color: var(--accent); }
+    .legal p { font-size: 11px; line-height: 1.7; letter-spacing: 0.02em; color: var(--text-soft); margin-bottom: 12px; }
+    .legal .site { font-size: 12px; letter-spacing: 0.28em; color: var(--text); margin-top: 20px; }
+
+    /* ── CLOSE BUTTON ── */
+    #btn-close {
+      position: fixed; top: 18px; right: 22px; z-index: 100;
+      border: none !important; border-radius: 0 !important; width: 45px !important; height: 45px !important; padding: 0; cursor: pointer;
+      color: transparent; background: url("data:image/svg+xml,%3Csvg%20xmlns=%27http%3A//www.w3.org/2000/svg%27%20viewBox=%270%200%2045%2045%27%3E%3Ccircle%20cx=%2722.5%27%20cy=%2722.5%27%20r=%2721%27%20fill=%27%2312100B%27%20fill-opacity=%270.6%27%20stroke=%27%23A27560%27%20stroke-width=%271.5%27/%3E%3Cpath%20d=%27M16%2016l13%2013M29%2016L16%2029%27%20stroke=%27%23FFFFFF%27%20stroke-width=%271.8%27%20stroke-linecap=%27round%27/%3E%3C/svg%3E") center/100% 100% no-repeat;
+    }
+    #btn-close:active, #btn-close:hover { background-image: url("data:image/svg+xml,%3Csvg%20xmlns=%27http%3A//www.w3.org/2000/svg%27%20viewBox=%270%200%2045%2045%27%3E%3Ccircle%20cx=%2722.5%27%20cy=%2722.5%27%20r=%2721%27%20fill=%27%23A27560%27%20stroke=%27%23A27560%27%20stroke-width=%271.5%27/%3E%3Cpath%20d=%27M16%2016l13%2013M29%2016L16%2029%27%20stroke=%27%23FFFFFF%27%20stroke-width=%271.8%27%20stroke-linecap=%27round%27/%3E%3C/svg%3E"); }
+
+    /* ── SCROLL HINT ── */
+    #scroll-hint {
+      position: fixed; bottom: 32px; left: 50%; transform: translateX(-50%);
+      display: flex; flex-direction: column; align-items: center; z-index: 100;
+      transition: opacity 0.7s var(--ease);
+    }
+    #scroll-hint.hidden { opacity: 0; pointer-events: none; }
+    .scroll-track { width: 1.5px; height: 52px; background: rgba(255,255,255,0.15); border-radius: 2px; position: relative; overflow: hidden; }
+    .scroll-track::after { content: ''; position: absolute; top: -100%; left: 0; width: 100%; height: 100%; background: var(--accent); border-radius: 2px; animation: track-slide 1.6s var(--ease) infinite; }
+    @keyframes track-slide { 0% { top: -100%; } 50% { top: 0%; } 100% { top: 100%; } }
+    .scroll-arrow { display: block; margin-top: 6px; filter: drop-shadow(0 0 4px rgba(162,117,96,0.6)); animation: arrow-pulse 1.6s var(--ease) infinite; }
+    @keyframes arrow-pulse { 0%, 100% { opacity: 0.4; transform: translateY(0); } 50% { opacity: 1; transform: translateY(5px); } }
+
+    /* ── PROGRESS ── */
+    #progress { position: fixed; bottom: 0; left: 0; height: 2px; background: var(--accent); width: 0%; transition: width 0.15s linear; z-index: 100; }
+
+    /* ── RESPONSIVO ── */
+    @media (max-width: 900px) {
+      .concept, .cols, .units { grid-template-columns: 1fr; }
+      .poi { grid-template-columns: 1fr; }
+    }
+    @media (min-width: 901px) and (max-width: 1200px) {
+      .poi, .cols, .units { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .scroll-track::after, .scroll-arrow { animation: none; }
+    }
+  </style>
+</head>
+<body>
+
+<button id="btn-close" title="Fechar" aria-label="Fechar"></button>
+
+<div id="scroll-hint">
+  <div class="scroll-track"></div>
+  <svg class="scroll-arrow" width="16" height="10" viewBox="0 0 16 10" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <path d="M1 1l7 7 7-7" stroke="rgba(255,255,255,0.92)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  </svg>
+</div>
+
+<div id="progress"></div>
+
+<div id="wrap">
+
+  <!-- Capa -->
+  <section id="hero">
+    <div class="hero-in">
+      <img src="assets/logo.png" alt="LIV" draggable="false">
+      <p class="hero-tag">Created for your lifestyle</p>
+    </div>
+  </section>
+
+  <!-- Conceito -->
+  <section>
+    <div class="concept">
+      <div>
+        <p class="eyebrow">Conceito</p>
+        <div class="rule"></div>
+        <h2>Um projeto pensado para diferentes ritmos de vida.</h2>
+      </div>
+      <ul>
+        <li>Arquitetura que acompanha o tempo.</li>
+        <li>Equilíbrio entre cidade, forma e bem-estar.</li>
+        <li>O cotidiano, elevado à experiência.</li>
+        <li>Design pensado para diferentes ritmos de vida.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Localização -->
+  <section>
+    <p class="eyebrow">Localização</p>
+    <h2>Em frente ao Mackenzie, em Alphaville.</h2>
+    <p class="addr">Av. Mackenzie, 730 · Alphaville · Barueri/SP</p>
+    <div class="poi">
+      <div class="poi-item"><b>Universidade e Colégio Mackenzie</b><span>Em frente</span></div>
+      <div class="poi-item"><b>Academia Bluefit</b><span>200 m · 1 min</span></div>
+      <div class="poi-item"><b>Alphaville Tênis Clube (ATC)</b><span>1,6 km · 3 min</span></div>
+      <div class="poi-item"><b>Hospital São Luiz</b><span>2,5 km · 5 min</span></div>
+      <div class="poi-item"><b>Cobasi</b><span>1,9 km · 5 min</span></div>
+      <div class="poi-item"><b>Escola Morumbi Alphaville</b><span>4,3 km · 5 min</span></div>
+      <div class="poi-item"><b>Academia Bodytech</b><span>1,7 km · 6 min</span></div>
+      <div class="poi-item"><b>Sams Club / Carrefour</b><span>1,9 km · 6 min</span></div>
+      <div class="poi-item"><b>Shopping Tamboré</b><span>2,1 km · 6 min</span></div>
+      <div class="poi-item"><b>Centro Comercial de Alphaville</b><span>3 km · 6 min</span></div>
+      <div class="poi-item"><b>Castello Branco</b><span>3,2 km · 6 min</span></div>
+      <div class="poi-item"><b>RodoAnel</b><span>4 km · 6 min</span></div>
+      <div class="poi-item"><b>UNIP – Colégio Objetivo</b><span>4 km · 6 min</span></div>
+      <div class="poi-item"><b>Hospital Albert Einstein</b><span>2,7 km · 7 min</span></div>
+      <div class="poi-item"><b>Laboratório Fleury Alphaville</b><span>2,9 km · 9 min</span></div>
+      <div class="poi-item"><b>Shopping Iguatemi Alphaville</b><span>3 km · 9 min</span></div>
+      <div class="poi-item"><b>Alameda Rio Negro</b><span>4,6 km · 12 min</span></div>
+    </div>
+    <p class="note">Foto aérea da região / Fotomontagem do empreendimento / Imagem meramente ilustrativa / Fonte: Google Maps.</p>
+  </section>
+
+  <!-- Lazer -->
+  <section>
+    <p class="eyebrow">Lazer e serviços</p>
+    <h2>Onde o dia termina em equilíbrio.</h2>
+    <div class="cols">
+      <div class="card">
+        <h3>Chegada</h3>
+        <p class="sub">Implantação · 2º subsolo</p>
+        <ol>
+          <li>Acesso de pedestres</li>
+          <li>Acesso de serviço</li>
+          <li>Entrada e saída de veículos</li>
+          <li>Lobby</li>
+          <li>Salão Comercial Multiuso</li>
+          <li>Delivery</li>
+        </ol>
+      </div>
+      <div class="card">
+        <h3>Térreo</h3>
+        <p class="sub">Implantação · térreo</p>
+        <ol style="--start:7" start="7">
+          <li>Praça da Chegada</li>
+          <li>Social Lounge</li>
+          <li>Gourmet Lounge</li>
+          <li>Grill Hub</li>
+          <li>Playground</li>
+          <li>Private Lounge Space</li>
+          <li>Spa Lounge Space</li>
+          <li>Espaço Reflexo</li>
+          <li>Beach Tennis</li>
+          <li>Futmesa</li>
+          <li>Praça das Conexões</li>
+          <li>Pool</li>
+          <li>Wellness Pool</li>
+          <li>Sauna</li>
+          <li>Pet Club</li>
+          <li>Lounge</li>
+          <li>Salão de Festas</li>
+          <li>Brinquedoteca</li>
+          <li>Mini Market</li>
+          <li>Laundry</li>
+          <li>Coworking / Sala de Reunião</li>
+          <li>Gamer</li>
+          <li>Sports Bar</li>
+        </ol>
+      </div>
+      <div class="card">
+        <h3>Rooftop</h3>
+        <p class="sub">29º andar · um horizonte pensado para o seu tempo</p>
+        <ol style="--start:30" start="30">
+          <li>Private Experience – Rooftop</li>
+          <li>Sky Bar – Rooftop</li>
+          <li>Spinning – Rooftop</li>
+          <li>Sky Gym – Rooftop</li>
+          <li>Espaço Podcast</li>
+          <li>Sky Fitness – Rooftop</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- Plantas -->
+  <section>
+    <p class="eyebrow">Plantas</p>
+    <h2>Created for your lifestyle.</h2>
+    <div class="units">
+      <div class="unit"><div class="m2">32<sup>m²</sup></div><p class="kind">Final 01 · 01 vaga</p><p>32,41 m² privativos. Blocos A e B, do 1º ao 12º e do 17º ao 26º pavimento.</p></div>
+      <div class="unit"><div class="m2">35<sup>m²</sup></div><p class="kind">Finais 02 e 05 · 01 vaga</p><p>35,20 m² privativos. Blocos A e B, do 1º ao 12º e do 17º ao 26º pavimento (final 05 também no 13º ao 16º).</p></div>
+      <div class="unit"><div class="m2">35<sup>m²</sup></div><p class="kind">Finais 06 e 07 · 01 vaga</p><p>35,31 m² privativos. Blocos A e B, do 1º ao 26º pavimento.</p></div>
+      <div class="unit"><div class="m2">59<sup>m²</sup></div><p class="kind">Finais 03 e 04 · 1 ou 2 vagas</p><p>59,48 m² privativos. Blocos A e B, do 1º ao 12º e do 17º ao 26º pavimento.</p></div>
+      <div class="unit"><div class="m2">59<sup>m²</sup></div><p class="kind">Duplex · Final 01 · 2 vagas</p><p>59,43 m² privativos. Blocos A e B, no 13º, 15º e 27º pavimentos.</p></div>
+      <div class="unit"><div class="m2">64<sup>m²</sup></div><p class="kind">Duplex · 2 vagas</p><p>Finais 02, 05, 06 e 07: de 64,23 m² a 64,34 m² privativos, conforme o final e o pavimento.</p></div>
+      <div class="unit"><div class="m2">112<sup>m²</sup></div><p class="kind">Duplex · Finais 03 e 04 · 2 vagas</p><p>112,89 m² privativos. Blocos A e B, no 13º, 15º e 27º pavimentos.</p></div>
+    </div>
+    <p class="note">Todos os móveis, objetos, pisos, rodapés, molduras, sancas e alguns pontos de iluminação servem somente como sugestões de decoração, não integrando o imóvel comercializado. Consulte o memorial descritivo.</p>
+  </section>
+
+  <!-- Informações legais -->
+  <section class="legal">
+    <div class="legal-in">
+      <div class="brand"><img src="assets/logo.png" alt="LIV" draggable="false"></div>
+      <p><b>Informações legais</b> — Projeto aprovado pela Prefeitura de Barueri/SP. Comercialização iniciará após o registro da incorporação. O empreendimento será construído na Av. Mackenzie, 730, Alphaville, Barueri/SP. Incorporadora: MACK31 Empreendimentos SPE Ltda., R. Rubem Braga, 58, sala 304, Melville Empresarial, Barueri/SP, CEP 06485-365. Intermediadora: Direções Consultoria Imobiliária Ltda., CRECI 34.412-J, Av. Santo Antônio, 1453, sala 1202, Bela Vista, Osasco/SP.</p>
+      <p><b>Importante</b> — Este material é preliminar, meramente informativo e não possui valor contratual. Imagens, perspectivas, mobiliário, vegetação e decoração são ilustrativas. As áreas são aproximadas e podem variar conforme a unidade. As áreas de lazer, vegetação e especificações serão entregues conforme memorial descritivo. Para informações completas e detalhadas, consulte os contratos, plantas e memoriais descritivos da unidade. Não há garantias de rentabilidade ou retorno financeiro. Eventuais projeções ou estimativas apresentadas por terceiros não possuem caráter oficial e não integram qualquer compromisso da incorporadora. Investimentos imobiliários estão sujeitos a variações de mercado. Recomenda-se avaliação independente.</p>
+      <p class="site">LIVRESIDENCE.COM.BR</p>
+    </div>
+  </section>
+
+</div>
+
+<script>
+(function () {
+  const wrap     = document.getElementById('wrap');
+  const hint     = document.getElementById('scroll-hint');
+  const progress = document.getElementById('progress');
+  const btnClose = document.getElementById('btn-close');
+
+  // ── Smooth scroll via lerp ──────────────────────────
+  let targetY  = 0;
+  let currentY = 0;
+  let maxScroll = 0;
+  const LERP = 0.072;
+
+  function getMaxScroll() {
+    return Math.max(0, wrap.scrollHeight - window.innerHeight);
+  }
+
+  function lerp(a, b, t) { return a + (b - a) * t; }
+
+  let peekActive    = false;
+  let peekCancelled = false;
+  let peekDelayRef  = null;
+
+  function cancelPeek() {
+    if (peekCancelled) return;
+    peekCancelled = true;
+    clearTimeout(peekDelayRef);
+    // Se já estava animando, entrega o controle ao lerp a partir da posição atual
+    peekActive = false;
+    targetY    = currentY;
+  }
+
+  function easeInOut(t) {
+    return t < 0.5 ? 4*t*t*t : 1 - Math.pow(-2*t + 2, 3) / 2;
+  }
+
+  function animatePeek(from, to, duration, onDone) {
+    const start = performance.now();
+    function step(now) {
+      if (peekCancelled) return; // aborta silenciosamente
+      const t    = Math.min((now - start) / duration, 1);
+      const ease = easeInOut(t);
+      currentY = targetY = from + (to - from) * ease;
+      wrap.style.transform = `translateY(${-currentY}px)`;
+      if (t < 1) {
+        requestAnimationFrame(step);
+      } else {
+        currentY = targetY = to;
+        if (onDone) onDone();
+      }
+    }
+    requestAnimationFrame(step);
+  }
+
+  function tick() {
+    if (!peekActive) {
+      currentY = lerp(currentY, targetY, LERP);
+      if (Math.abs(currentY - targetY) < 0.05) currentY = targetY;
+      wrap.style.transform = `translateY(${-currentY}px)`;
+    }
+
+    const pct = maxScroll > 0 ? (currentY / maxScroll) * 100 : 0;
+    progress.style.width = pct + '%';
+    hint.classList.toggle('hidden', currentY > 60);
+
+    requestAnimationFrame(tick);
+  }
+
+  // Wheel
+  window.addEventListener('wheel', e => {
+    e.preventDefault();
+    cancelPeek();
+    maxScroll = getMaxScroll();
+    targetY = Math.max(0, Math.min(maxScroll, targetY + e.deltaY * 1.1));
+  }, { passive: false });
+
+  // Touch
+  let touchY0 = 0;
+  window.addEventListener('touchstart', e => {
+    touchY0 = e.touches[0].clientY;
+  }, { passive: true });
+  window.addEventListener('touchmove', e => {
+    e.preventDefault();
+    cancelPeek();
+    maxScroll = getMaxScroll();
+    const dy = touchY0 - e.touches[0].clientY;
+    touchY0  = e.touches[0].clientY;
+    targetY  = Math.max(0, Math.min(maxScroll, targetY + dy * 1.8));
+  }, { passive: false });
+
+  // Keyboard
+  document.addEventListener('keydown', e => {
+    maxScroll = getMaxScroll();
+    const step = window.innerHeight * 0.85;
+    if (['ArrowDown', ' ', 'PageDown'].includes(e.key)) {
+      e.preventDefault();
+      cancelPeek();
+      targetY = Math.min(maxScroll, targetY + step);
+    }
+    if (['ArrowUp', 'PageUp'].includes(e.key)) {
+      e.preventDefault();
+      cancelPeek();
+      targetY = Math.max(0, targetY - step);
+    }
+    if (e.key === 'Escape') btnClose.click();
+  });
+
+  // Resize — recalcula e clampeia posição atual
+  window.addEventListener('resize', () => {
+    maxScroll = getMaxScroll();
+    targetY  = Math.min(targetY,  maxScroll);
+    currentY = Math.min(currentY, maxScroll);
+  });
+
+  // ── Close ──────────────────────────────────────────
+  btnClose.addEventListener('click', () => {
+    if (window.parent !== window) {
+      window.parent.postMessage({ action: 'closeGallery' }, '*');
+    } else if (window.history.length > 1) {
+      history.back();
+    } else {
+      window.close();
+    }
+  });
+
+  // ── Peek intro: desce um pouco e volta, sinalizando que há mais conteúdo ──
+  function peekIntro() {
+    const PEEK_DIST  = Math.round(window.innerHeight * 0.50);
+    const PEEK_DELAY = 1400;
+    const DOWN_DUR   = 1100;
+    const HOLD_DUR   =  700;
+    const UP_DUR     =  950;
+
+    peekDelayRef = setTimeout(() => {
+      if (peekCancelled) return;
+      peekActive = true;
+      animatePeek(0, PEEK_DIST, DOWN_DUR, () => {
+        setTimeout(() => {
+          if (peekCancelled) return;
+          animatePeek(PEEK_DIST, 0, UP_DUR, () => {
+            peekActive = false;
+          });
+        }, HOLD_DUR);
+      });
+    }, PEEK_DELAY);
+  }
+
+  // ── Init ───────────────────────────────────────────
+  maxScroll = getMaxScroll();
+  requestAnimationFrame(tick);
+  // O conteúdo (fontes/imagens) altera a altura total: recalcula quando tudo carregar.
+  window.addEventListener('load', () => { maxScroll = getMaxScroll(); });
+  peekIntro();
+}());
+</script>
+</body>
+</html>
