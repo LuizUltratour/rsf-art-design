@@ -27,7 +27,7 @@ Galeria de imagens/plantas/vídeos para injeção via script no 3DVista, hospeda
 
 ```
 ├── index.html              ← galeria de imagens + plantas (auto-suficiente)
-├── video-gallery.html      ← galeria de vídeos (aguarda assets/VIDEO/videoplayback.mp4)
+├── video-gallery.html      ← galeria de vídeos (usa assets/VIDEO/videoplayback.mp4)
 ├── galeria-360.html        ← panoramas 360° (aguarda panoramas; mostra aviso "em breve")
 ├── diferenciais.html       ← conceito, localização, lazer, plantas e informações legais (do book)
 ├── obras.html              ← andamento da obra (aguarda dados; mostra aviso)
