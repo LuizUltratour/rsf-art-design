@@ -1059,7 +1059,11 @@ const GALLERY_CONFIG = {
       id: 'plantas', label: 'Plantas',
       subs: [
         { id: 'pl-implantacao', label: 'Implantação' },
-        { id: 'pl-tipos',       label: 'Plantas Tipo' },
+        { id: 'pl-31',          label: '31 m²' },
+        { id: 'pl-32',          label: '32 m²' },
+        { id: 'pl-33',          label: '33 m²' },
+        { id: 'pl-35',          label: '35 m²' },
+        { id: 'pl-39',          label: '39 m²' },
         { id: 'pl-decorados',   label: 'Decorados' },
       ]
     },
@@ -1080,6 +1084,8 @@ const add = (category, subCategory, title, path, extra) => {
 };
 const plant = (subCategory, title, path) =>
   add('plantas', subCategory, title, path, { isPlant: true });
+const render = (subCategory, title, path, subtitle) =>
+  add('plantas', subCategory, title, path, { subtitle });
 
 // ═══ FACHADAS ═══
 add('fachadas', 'fa-fachadas', 'Fachada', 'FACHADA E VOO/MACK32_ST_R02_01_Fachada_A.jpg');
@@ -1138,16 +1144,35 @@ add('apartamento', null, 'Living 33,40 m²', 'LIVING/MACK32_ST3_R02_37_Living_Fi
 add('apartamento', null, 'Living 35,06 m²', 'LIVING/MACK32_ST3_R02_34_Living_Final_02_35,06m_00.jpg');
 add('apartamento', null, 'Living 39,50 m²', 'LIVING/MACK32_ST3_R02_36_Living_Final_03_39,50M.jpg');
 
-// ═══ PLANTAS ═══
+// ═══ PLANTAS / pl-implantacao ═══
 plant('pl-implantacao', 'Implantação – Lazer', 'PLANTAS/MACK32_FP_R03_08_Implantacao_Lazer_POS.jpg');
 plant('pl-implantacao', 'Implantação – Rooftop', 'PLANTAS/MACK32_FP_R01_10_Rooftop_PÓS (1) (1).jpg');
 plant('pl-implantacao', 'Planta Calunga', 'PLANTAS/MACK32_FP_COLOR_07_Planta_Calunga_POS.jpg');
-plant('pl-tipos', 'Planta 31,40 m² – Finais 06, 07 e 08', 'PLANTAS/MACK32_FP1_R02_06_Final_06_31,40m_POS.jpg');
-plant('pl-tipos', 'Planta 32,36 m² – Final 01', 'PLANTAS/MACK32_FP1_R02_01_Final_01_32,36m_POS.jpg');
-plant('pl-tipos', 'Planta 33,40 m² – Final 04', 'PLANTAS/MACK32_FP1_R01_05_Final_04_33,40m_POS.jpg');
-plant('pl-tipos', 'Planta 35,06 m² – Final 02', 'PLANTAS/MACK32_FP_R01_02_Final_02_35,06m_2_POS.jpg');
-plant('pl-tipos', 'Planta 39,50 m² – Finais 03 e 05', 'PLANTAS/MACK32_FP1_R01_04_Final_03_39,50m_POS.jpg');
-plant('pl-decorados', 'Decorado 31,40 m² – Finais 06, 07 e 08', 'PLANTAS/MACK32_FP_R01_03_Final_07_31,40m_Decorado_PÓS (2).jpg');
+
+// Cada metragem: planta humanizada + perspectiva
+// ═══ PLANTAS / pl-31 ═══
+plant('pl-31', 'Finais 06, 07 e 08 – 31,40 m²', 'PLANTAS/MACK32_FP1_R02_06_Final_06_31,40m_POS.jpg');
+render('pl-31', 'Living – 31,40 m²', 'LIVING/MACK32_ST3_R02_38_Living_Final_06_31_40.jpg', '31 m²');
+
+// ═══ PLANTAS / pl-32 ═══
+plant('pl-32', 'Final 01 – 32,36 m²', 'PLANTAS/MACK32_FP1_R02_01_Final_01_32,36m_POS.jpg');
+render('pl-32', 'Living – 32,36 m²', 'LIVING/MACK32_ST_R02_33_Living_Final_01_32_36m (1).jpg', '32 m²');
+
+// ═══ PLANTAS / pl-33 ═══
+plant('pl-33', 'Final 04 – 33,40 m²', 'PLANTAS/MACK32_FP1_R01_05_Final_04_33,40m_POS.jpg');
+render('pl-33', 'Living – 33,40 m²', 'LIVING/MACK32_ST3_R02_37_Living_Final_04_33,40m.jpg', '33 m²');
+
+// ═══ PLANTAS / pl-35 ═══
+plant('pl-35', 'Final 02 – 35,06 m²', 'PLANTAS/MACK32_FP_R01_02_Final_02_35,06m_2_POS.jpg');
+render('pl-35', 'Living – 35,06 m²', 'LIVING/MACK32_ST3_R02_34_Living_Final_02_35,06m_00.jpg', '35 m²');
+
+// ═══ PLANTAS / pl-39 ═══
+plant('pl-39', 'Finais 03 e 05 – 39,50 m²', 'PLANTAS/MACK32_FP1_R01_04_Final_03_39,50m_POS.jpg');
+render('pl-39', 'Living – 39,50 m²', 'LIVING/MACK32_ST3_R02_36_Living_Final_03_39,50M.jpg', '39 m²');
+
+// ═══ PLANTAS / pl-decorados ═══
+plant('pl-decorados', 'Decorado Finais 06, 07 e 08 – 31,40 m²', 'PLANTAS/MACK32_FP_R01_03_Final_07_31,40m_Decorado_PÓS (2).jpg');
+render('pl-decorados', 'Living Decorado – 31,40 m²', 'LIVING/MACK32_ST3_R02_35_Living_Final_07_31,40m_Decorado (1).jpg', '31 m²');
 
 // Versão otimizada p/ o lightbox (assets/large/*.jpg, ~2560px) — os originais pesam 10–30 MB
 GALLERY_CONFIG.items.forEach(it => {

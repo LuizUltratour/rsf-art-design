@@ -32,7 +32,8 @@ O S3 diferencia maiúsculas e minúsculas: os caminhos no código precisam ser i
 
 ```js
 add('lazer', 'lz-piscinas', 'Título', 'EXTERNAS/arquivo.jpg');
-plant('pl-tipos', 'Título', 'PLANTAS/arquivo.jpg');
+plant('pl-31', 'Título', 'PLANTAS/arquivo.jpg');       // planta humanizada
+render('pl-31', 'Título', 'LIVING/arquivo.jpg', '31 m²'); // perspectiva, no mesmo submenu
 ```
 
 4. Rode `./deploy.ps1` (`-QuickHtml` atualiza só `index.html` e `inject.js`). O deploy não apaga arquivos já publicados.
