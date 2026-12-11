@@ -29,7 +29,7 @@ $jpgEnc = [System.Drawing.Imaging.ImageCodecInfo]::GetImageEncoders() | Where-Ob
 $imgs = Get-ChildItem -LiteralPath $assets -Recurse -File |
         Where-Object { $_.Extension -match '(?i)\.(jpe?g|png)$' -and
                        $_.FullName -notmatch '[\\/](thumbs|large|videos|360|lib|obras)[\\/]' -and
-                       ($_.FullName -notmatch '[\\/]A4[\\/]' -or $_.Name -match '^RSF_RP41_Decorado_01_A4') -and
+                       $_.FullName -notmatch '[\\/]A4[\\/]' -and
                        $_.Name -notmatch '^(bg|close|logo|voltar|proximo)' -and
                        $_.FullName -notmatch '[\\/]ANTERIORES[\\/]' }
 

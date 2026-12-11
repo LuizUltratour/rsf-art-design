@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Galeria — Eternity Residence</title>
+  <title>Galeria — Square Design Residence</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
@@ -11,16 +11,16 @@
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
     :root {
-      /* Eternity — terracota (assets/bg.png) */
-      --bg: #BC6C49;             /* primária — fundo */
-      --surface: #A55A3A;        /* superfície de card (primária +luz) */
-      --surface-2: #B26443;      /* superfície elevada / hover */
+      /* Square Design — grafite (assets/bg.png) */
+      --bg: #161819;             /* primária — fundo */
+      --surface: #1F2224;        /* superfície de card (primária +luz) */
+      --surface-2: #282C2F;      /* superfície elevada / hover */
       --dark: #FFFFFF;           /* terciária — texto / foreground */
       --text-soft: rgba(255,255,255,0.68);
       --border: rgba(255,255,255,0.12);
       --border-strong: rgba(255,255,255,0.28);
       --accent: #FFFFFF;         /* secundária — destaque / estado ativo */
-      --accent-ink: #8F4527;     /* texto sobre fundo de destaque */
+      --accent-ink: #0F1011;     /* texto sobre fundo de destaque */
       --accent-soft: rgba(255,255,255,0.18);
       --white: #FFFFFF;
       --font-serif: 'Cormorant Garamond', Georgia, serif;
@@ -227,7 +227,7 @@
       position: absolute;
       bottom: 0; left: 0; right: 0;
       padding: 32px 14px 13px;
-      background: linear-gradient(to top, rgba(58,24,12,0.94) 0%, rgba(58,24,12,0.55) 58%, transparent 100%);
+      background: linear-gradient(to top, rgba(10,11,12,0.94) 0%, rgba(10,11,12,0.55) 58%, transparent 100%);
       color: var(--dark);
       opacity: 0;
       transition: opacity 0.35s ease;
@@ -447,7 +447,7 @@
       position: absolute;
       bottom: 14px; left: 14px;
       padding: 4px 12px;
-      background: rgba(120,58,32,0.82);
+      background: rgba(22,24,25,0.82);
       color: var(--dark);
       font-size: 9.5px;
       font-weight: 500;
@@ -486,7 +486,7 @@
     .cob-hint {
       font-size: 10px;
       letter-spacing: 0.05em;
-      color: rgba(120,58,32,0.5);
+      color: rgba(22,24,25,0.5);
       text-transform: uppercase;
     }
 
@@ -520,7 +520,7 @@
       z-index: 9000;
       display: flex;
       flex-direction: column;
-      background: rgba(120,58,32,0.98);
+      background: rgba(22,24,25,0.98);
       opacity: 0;
       pointer-events: none;
       transition: opacity 0.3s ease;
@@ -812,12 +812,12 @@
     }
   
     #btn-close { border:none !important; border-radius:0 !important; width:45px !important; height:45px !important; background:url(assets/close-normal.png) center/100% 100% no-repeat !important; color:transparent; padding:0; backdrop-filter:none; -webkit-backdrop-filter:none; }
-    #btn-close:active { background-image:url(assets/close-hover.png) !important; }
-    @media (hover: hover) { #btn-close:hover { background:url(assets/close-hover.png) center/100% 100% no-repeat !important; border:none !important; border-radius:0 !important; width:45px !important; height:45px !important; } }
+    #btn-close:active { background-image:url(assets/close-pressed.png) !important; }
+    @media (hover: hover) { #btn-close:hover { background:url(assets/close-pressed.png) center/100% 100% no-repeat !important; border:none !important; border-radius:0 !important; width:45px !important; height:45px !important; } }
 
     #lb-close { border:none !important; border-radius:0 !important; width:45px !important; height:45px !important; background:url(assets/close-normal.png) center/100% 100% no-repeat !important; color:transparent; padding:0; backdrop-filter:none; -webkit-backdrop-filter:none; }
-    #lb-close:active { background-image:url(assets/close-hover.png) !important; }
-    @media (hover: hover) { #lb-close:hover { background:url(assets/close-hover.png) center/100% 100% no-repeat !important; border:none !important; border-radius:0 !important; width:45px !important; height:45px !important; } }
+    #lb-close:active { background-image:url(assets/close-pressed.png) !important; }
+    @media (hover: hover) { #lb-close:hover { background:url(assets/close-pressed.png) center/100% 100% no-repeat !important; border:none !important; border-radius:0 !important; width:45px !important; height:45px !important; } }
 
     /* ══════════════ DESIGN v2 ══════════════ */
     :root {
@@ -825,7 +825,7 @@
       --border: rgba(255,255,255,0.14);
       --border-strong: rgba(255,255,255,0.36);
       --accent-soft: rgba(255,255,255,0.20);
-      --glass: rgba(120,58,32,0.90);
+      --glass: rgba(22,24,25,0.90);
     }
 
     /* Barra superior fixa (vidro escuro) */
@@ -867,7 +867,7 @@
     .g-card, .g-card.is-plant { background: var(--surface-2); border: none; border-radius: 20px; box-shadow: 0 10px 28px rgba(0,0,0,0.30); }
     .g-card.is-plant { background: #000; }
     .g-card:hover { border: none; transform: translateY(-6px); box-shadow: 0 20px 44px rgba(0,0,0,0.45); }
-    .card-overlay { padding: 56px 18px 16px; background: linear-gradient(to top, rgba(58,24,12,0.88) 0%, rgba(58,24,12,0.35) 55%, transparent 100%); }
+    .card-overlay { padding: 56px 18px 16px; background: linear-gradient(to top, rgba(10,11,12,0.88) 0%, rgba(10,11,12,0.35) 55%, transparent 100%); }
     .card-title { font-family: var(--font-serif); font-size: 19px; font-weight: 400; letter-spacing: 0.01em; }
     .card-sub { font-size: 9.5px; letter-spacing: 0.16em; opacity: 0.8; margin-top: 3px; }
     .card-zoom { background: var(--accent); color: var(--accent-ink); box-shadow: 0 4px 14px rgba(0,0,0,0.4); }
@@ -882,13 +882,13 @@
     #g-scroll::-webkit-scrollbar { width: 12px; height: 12px; }
     #g-scroll::-webkit-scrollbar-track { background: rgba(255,255,255,0.22); margin: 6px 0; }
     #g-scroll::-webkit-scrollbar-thumb { background: #7A3A1F; background-clip: padding-box; border: 4px solid transparent; border-radius: 999px; min-height: 48px; transition: background 0.2s; }
-    #g-scroll::-webkit-scrollbar-thumb:hover { background: #5E2B15; background-clip: padding-box; border-width: 3px; }
+    #g-scroll::-webkit-scrollbar-thumb:hover { background: #6B7176; background-clip: padding-box; border-width: 3px; }
     #g-scroll::-webkit-scrollbar-corner { background: transparent; }
     #lb-dual { scrollbar-width: thin; scrollbar-color: #7A3A1F rgba(255,255,255,0.22); }
     #lb-dual::-webkit-scrollbar { width: 12px; height: 12px; }
     #lb-dual::-webkit-scrollbar-track { background: rgba(255,255,255,0.22); margin: 6px 0; }
     #lb-dual::-webkit-scrollbar-thumb { background: #7A3A1F; background-clip: padding-box; border: 4px solid transparent; border-radius: 999px; min-height: 48px; transition: background 0.2s; }
-    #lb-dual::-webkit-scrollbar-thumb:hover { background: #5E2B15; background-clip: padding-box; border-width: 3px; }
+    #lb-dual::-webkit-scrollbar-thumb:hover { background: #6B7176; background-clip: padding-box; border-width: 3px; }
     #lb-dual::-webkit-scrollbar-corner { background: transparent; }
     #g-disclaimer { color: var(--text-soft); }
 
@@ -896,11 +896,11 @@
     .lb-nav { border: none !important; border-radius:0 !important; width:45px !important; height:45px !important; padding: 0; color: transparent; background-repeat: no-repeat !important; background-position: center !important; background-size: 100% 100% !important; }
     #lb-prev { background-image: url(assets/voltar-normal.png) !important; }
     #lb-next { background-image: url(assets/proximo-normal.png) !important; }
-    #lb-prev:active { background-image: url(assets/voltar-hover.png) !important; }
-    #lb-next:active { background-image: url(assets/proximo-hover.png) !important; }
+    #lb-prev:active { background-image: url(assets/voltar-pressed.png) !important; }
+    #lb-next:active { background-image: url(assets/proximo-pressed.png) !important; }
     @media (hover: hover) {
-      #lb-prev:hover { background-image: url(assets/voltar-hover.png) !important; }
-      #lb-next:hover { background-image: url(assets/proximo-hover.png) !important; }
+      #lb-prev:hover { background-image: url(assets/voltar-pressed.png) !important; }
+      #lb-next:hover { background-image: url(assets/proximo-pressed.png) !important; }
     }
     .lb-nav, .lb-nav:hover, .lb-nav:active { background-color: transparent !important; box-shadow: none !important; }
     .lb-nav:disabled { opacity: 0.18; }
@@ -919,32 +919,32 @@
     @media (hover: hover) { .btn-see-both:hover { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); } }
     .cob-hint { color: var(--text-soft); }
   
-    /* ══════════════ Eternity Residence ══════════════ */
+    /* ══════════════ Square Design Residence ══════════════ */
     :root {
-      --glow: linear-gradient(90deg, #FFFFFF 0%, #FFE2D2 55%, #F5C1A6 100%);
-      --fill: linear-gradient(90deg, #FFF3EC 0%, #F7D9C9 100%);
+      --glow: linear-gradient(90deg, #FFFFFF 0%, #E6E8EA 55%, #BFC4C8 100%);
+      --fill: linear-gradient(90deg, #F4F5F6 0%, #D9DCDF 100%);
     }
     #g-header, #g-filters { background: transparent; -webkit-backdrop-filter: none; backdrop-filter: none; }
     #g-filters { box-shadow: none; }
-    #g-logo { height: 58px; }
+    #g-logo { height: 36px; }
     #g-count { padding-left: 14px; border-left: 1px solid var(--border-strong); }
     .f-btn::after { background: var(--glow); border-radius: 0; box-shadow: 0 0 10px rgba(255,255,255,.7); }
     /* botões retos, no padrão dos botões fechar/voltar/próximo */
-    .sf-btn { border-radius: 3px; background: #8F4527; border: 1px solid rgba(255,255,255,0.18); }
-    @media (hover: hover) { .sf-btn:hover { background: #fff; color: #8F4527; border-color: #fff; } }
-    .sf-btn:active, .sf-btn.active { background: var(--fill); color: #8F4527; border-color: transparent; }
-    @media (hover: hover) { .sf-btn.active:hover { background: var(--fill); color: #8F4527; } }
+    .sf-btn { border-radius: 3px; background: #0F1011; border: 1px solid rgba(255,255,255,0.18); }
+    @media (hover: hover) { .sf-btn:hover { background: #fff; color: #0F1011; border-color: #fff; } }
+    .sf-btn:active, .sf-btn.active { background: var(--fill); color: #0F1011; border-color: transparent; }
+    @media (hover: hover) { .sf-btn.active:hover { background: var(--fill); color: #0F1011; } }
     .g-card, .g-card.is-plant, .g-card.cob-card { border-radius: 4px; }
     .g-card::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: var(--glow); transform: scaleX(0); transform-origin: left; transition: transform 0.4s var(--ease); z-index: 3; }
     .g-card.loaded:hover::after { transform: scaleX(1); }
-    .card-zoom { border-radius: 3px; background: #fff; color: #8F4527; }
+    .card-zoom { border-radius: 3px; background: #fff; color: #0F1011; }
     .lb-zoom-btn, #lb-notice { border-radius: 3px; }
     #g-scroll::-webkit-scrollbar-thumb, #lb-dual::-webkit-scrollbar-thumb { border-radius: 3px; }
-    #g-scroll::-webkit-scrollbar-thumb:hover { background-color: #5E2B15; }
-    #lightbox { background: rgba(120,58,32,0.98) url(assets/bg.png) center/cover no-repeat; }
+    #g-scroll::-webkit-scrollbar-thumb:hover { background-color: #6B7176; }
+    #lightbox { background: rgba(22,24,25,0.98) url(assets/bg.png) center/cover no-repeat; }
     /* plantas têm fundo claro no próprio arquivo */
     .g-card.is-plant { background: #fff; }
-    @media (max-width: 700px) { #g-logo { height: 42px; } }
+    @media (max-width: 700px) { #g-logo { height: 26px; } }
     @media (max-width: 420px) { #g-count { display: none; } }
   </style>
 </head>
@@ -954,7 +954,7 @@
 
   <!-- Header -->
   <header id="g-header">
-    <div id="g-brand"><img id="g-logo" src="assets/logo.png" alt="Eternity Residence"><span id="g-count"></span></div>
+    <div id="g-brand"><img id="g-logo" src="assets/logo.png" alt="Square Design Residence"><span id="g-count"></span></div>
     <button id="btn-close" title="Fechar galeria" aria-label="Fechar"></button>
   </header>
 
@@ -1020,7 +1020,7 @@
 // generate_thumbs.ps1 e acrescente uma linha add(...) / plant(...) abaixo.
 // ================================================================
 const GALLERY_CONFIG = {
-  projectName: 'Eternity Residence',
+  projectName: 'Square Design Residence',
   projectSub:  '',
 
   categories: [
@@ -1058,10 +1058,10 @@ const GALLERY_CONFIG = {
       id: 'plantas', label: 'Plantas',
       subs: [
         { id: 'pl-implantacao', label: 'Implantação' },
-        { id: 'pl-88',          label: '88 m²' },
-        { id: 'pl-93',          label: '93 m²' },
-        { id: 'pl-108',         label: '108 m²' },
-        { id: 'pl-122',         label: '122 m²' },
+        { id: 'pl-94-f3',       label: '94 m² · Final 3' },
+        { id: 'pl-94-f6',       label: '94 m² · Final 6' },
+        { id: 'pl-118',         label: '118 m²' },
+        { id: 'pl-121',         label: '121 m²' },
         { id: 'pl-decorados',   label: 'Decorados' },
       ]
     },
@@ -1086,101 +1086,76 @@ const render = (subCategory, title, path, subtitle) =>
   add('plantas', subCategory, title, path, { subtitle });
 
 // ═══ FACHADAS ═══
-add('fachadas', 'fa-fachadas', 'Torres ao Entardecer', 'EXTERNAS/RSF_RP41_ST_01_Fachada_R07.jpg');
-add('fachadas', 'fa-fachadas', 'Fachada Noturna', 'EXTERNAS/RSF_RP41_ST_02_Fachada_R06.jpg');
-add('fachadas', 'fa-fachadas', 'Fachada e Paisagismo', 'EXTERNAS/RSF_RP41_ST1_R01_04_Fachada.jpg');
-add('fachadas', 'fa-fachadas', 'Portaria', 'EXTERNAS/RSF_RP41_ST1_R07_03_Portaria.jpg');
-add('fachadas', 'fa-aereas', 'Varandas e Vista da Cidade', 'EXTERNAS/RSF_RP41_ST_R02_29_Voo_Passaro_Fachada.jpg');
-add('fachadas', 'fa-aereas', 'Cobertura ao Pôr do Sol', 'EXTERNAS/RSF_RP41_ST_R02_25_Voo_Passaro_C01.jpg');
-add('fachadas', 'fa-aereas', 'Torre ao Anoitecer', 'EXTERNAS/RSF_RP41_ST1_R04_24_Voo_passaro.jpg');
-add('fachadas', 'fa-aereas', 'Torres ao Crepúsculo', 'EXTERNAS/RSF_RP41_ST1_R04_25_Voo de Passaro.jpg');
-add('fachadas', 'fa-aereas', 'Vista Aérea das Piscinas', 'EXTERNAS/RSF_RP41_ST1_R04_23_Voo de Passaro Piscina.jpg');
+add('fachadas', 'fa-fachadas', 'Fachada', 'EXTERNAS/Fachada.jpg');
+add('fachadas', 'fa-fachadas', 'Fachada – Vista 2', 'EXTERNAS/Fachada_02.jpg');
+add('fachadas', 'fa-fachadas', 'Fachada – Vista 3', 'EXTERNAS/Fachada_03.jpg');
+add('fachadas', 'fa-fachadas', 'Portaria', 'EXTERNAS/Portaria.jpg');
+add('fachadas', 'fa-fachadas', 'Porte-Cochère', 'EXTERNAS/Porte_Cochere.jpg');
+add('fachadas', 'fa-fachadas', 'Obra de Arte na Entrada', 'EXTERNAS/Obra_de_Arte_na_Entrada.jpg');
+add('fachadas', 'fa-aereas', 'Vista Extraordinária', 'EXTERNAS/Vista_Extraordinaria.jpg');
 
 // ═══ LAZER ═══
-add('lazer', 'lz-piscinas', 'Piscina com Borda Infinita', 'EXTERNAS/RSF_RP41_ST_17_Piscina molhado_011.jpg');
-add('lazer', 'lz-piscinas', 'Piscina Coberta', 'EXTERNAS/RSF_RP41_ST1_R04_14_Piscina Coberta.jpg');
-add('lazer', 'lz-piscinas', 'Piscina Family Space', 'EXTERNAS/RSF_RP41_ST1_R04_20_Piscina Family Space.jpg');
-add('lazer', 'lz-piscinas', 'Family Space e Piscina Rooftop', 'EXTERNAS/RSF_RP41_ST1_R03_27_Voo Family Space.jpg');
-add('lazer', 'lz-piscinas', 'Piscina Aquecida', 'EXTERNAS/RSF_RP41_ST1_COLOR_28_Sauna01.jpg');
-add('lazer', 'lz-piscinas', 'Piscina Infantil', 'EXTERNAS/RSF_RP41_ST1_R01_16_Piscina infantil.jpg');
-add('lazer', 'lz-piscinas', 'Piso Molhado', 'EXTERNAS/RSF_RP41_ST1_R02_15_Piso Molhado_v1.jpg');
-add('lazer', 'lz-esportes', 'Quadra de Tênis', 'EXTERNAS/RSF_RP41_ST_R02_06_Quadra Tennis.jpg');
-add('lazer', 'lz-esportes', 'Beach Tennis', 'EXTERNAS/RSF_RP41_ST1_R03_13_Beach Tennis.jpg');
-add('lazer', 'lz-esportes', 'Quadra Poliesportiva', 'EXTERNAS/RSF_RP41_ST1_R04_07_Quadra Poliesportiva.jpg');
-add('lazer', 'lz-esportes', 'Pista de Patins', 'EXTERNAS/RSF_RP41_ST1_R02_10_Pista_de_patins.jpg');
-add('lazer', 'lz-esportes', 'Apoio da Quadra', 'INTERNAS/RSF_RP41_Apoio_Quadra_HR.jpg');
-add('lazer', 'lz-convivencia', 'Praça de Encontro', 'EXTERNAS/RSF_RP41_ST1_R03_09_Praca_encontro_v1.jpg');
-add('lazer', 'lz-convivencia', 'Estar e Bate-papo Rooftop', 'EXTERNAS/RSF_RP41_ST1_R03_22_Descanso_Estar_Bate_Papo_Rooftop.jpg');
-add('lazer', 'lz-convivencia', 'Praça do Piquenique', 'EXTERNAS/RSF_RP41_ST1_R05_05_Praca Piquinique.jpg');
-add('lazer', 'lz-convivencia', 'Praça entre Prédios', 'EXTERNAS/RSF_RP41_ST1_R05_18_Praca entre predios.jpg');
-add('lazer', 'lz-convivencia', 'Churrasqueira', 'EXTERNAS/RSF_RP41_ST1_R03_12_Churrasqueira.jpg');
-add('lazer', 'lz-convivencia', 'Family Space', 'EXTERNAS/RSF_RP41_ST1_19_Family_Space_R01.jpg');
-add('lazer', 'lz-convivencia', 'Family Space – Vista 2', 'EXTERNAS/RSF_RP41_ST1_19_Family_Space_R02.jpg');
-add('lazer', 'lz-convivencia', 'Playground', 'EXTERNAS/RSF_RP41_ST1_11_R03_Playground.jpg');
-add('lazer', 'lz-convivencia', 'Pet Place', 'EXTERNAS/RSF_RP41_ST_08_Pet Place_R02.jpg');
+add('lazer', 'lz-piscinas', 'Piscina', 'EXTERNAS/Piscina.jpg');
+add('lazer', 'lz-piscinas', 'Piscina Infantil', 'EXTERNAS/Piscina_Infantil.jpg');
+add('lazer', 'lz-piscinas', 'Piscina Coberta', 'INTERNAS/Piscina_Coberta.jpg');
+add('lazer', 'lz-piscinas', 'Espaço Gourmet com Piscina Privativa', 'EXTERNAS/Espaco_Gourmet_com_Piscina_Privativa.jpg');
+add('lazer', 'lz-piscinas', 'Ofurô', 'EXTERNAS/Ofuro.jpg');
+add('lazer', 'lz-esportes', 'Quadra Poliesportiva', 'EXTERNAS/Quadra_Poliesportiva.jpg');
+add('lazer', 'lz-esportes', 'Beach Tennis & Lounge Bar', 'EXTERNAS/Beach_Tennis_e_Lounge_Bar.jpg');
+add('lazer', 'lz-convivencia', 'Playground', 'EXTERNAS/Playground.jpg');
+add('lazer', 'lz-convivencia', 'Fogo de Chão', 'EXTERNAS/Fogo_de_Chao.jpg');
+add('lazer', 'lz-convivencia', 'Sky Lounge', 'EXTERNAS/Sky_Lounge.jpg');
 
 // ═══ ÁREAS COMUNS ═══
-add('areas-comuns', 'ac-social', 'Lobby', 'INTERNAS/RSF_RP41_Lobby_HR.jpg');
-add('areas-comuns', 'ac-social', 'Espaço Gourmet', 'INTERNAS/RSF_RP41_Gourmet_HR.jpg');
-add('areas-comuns', 'ac-social', 'Salão de Festas Adulto', 'INTERNAS/RSF_RP41_Festas_Adulto_HR.jpg');
-add('areas-comuns', 'ac-social', 'Salão de Festas Infantil', 'INTERNAS/RSF_RP41_Salao_Festas_Infantil_HR.jpg');
-add('areas-comuns', 'ac-social', 'Brinquedoteca', 'INTERNAS/RSF_RP41_Brinquedoteca_HR.jpg');
-add('areas-comuns', 'ac-social', 'Sport Bar', 'INTERNAS/RSF_RP41_Sport_Bar_01_HR 1.jpg');
-add('areas-comuns', 'ac-social', 'Sport Bar – Carteado', 'INTERNAS/RSF_RP41_Sport_Bar_02_HR 1.jpg');
-add('areas-comuns', 'ac-social', 'Sala de Jogos', 'INTERNAS/RSF_RP41_Sala_Jogos_HR.jpg');
-add('areas-comuns', 'ac-social', 'Cinema', 'INTERNAS/RSF_RP41_Cinema_HR.jpg');
-add('areas-comuns', 'ac-social', 'Espaço Youtuber', 'INTERNAS/RSF_RP41_Espaco_Youtube_HR.jpg');
-add('areas-comuns', 'ac-coworking', 'Coworking', 'INTERNAS/RSF_RP41_Coworking_HR.jpg');
-add('areas-comuns', 'ac-coworking', 'Sala de Reunião', 'INTERNAS/RSF_RP41_Reuniao_HR.jpg');
-add('areas-comuns', 'ac-servicos', 'Mini Market', 'INTERNAS/RSF_RP41_Mini_Market_HR.jpg');
-add('areas-comuns', 'ac-servicos', 'Delivery', 'INTERNAS/RSF_RP41_Delivery_HR.jpg');
-add('areas-comuns', 'ac-servicos', 'Depósitos', 'INTERNAS/RSF_RP41_Deposito_HR.jpg');
-add('areas-comuns', 'ac-servicos', 'Bicicletário', 'INTERNAS/RSF_RP41_Bicicletario_HR.jpg');
-add('areas-comuns', 'ac-servicos', 'Car Wash', 'INTERNAS/RSF_RP41_Car_Wash_HR.jpg');
-add('areas-comuns', 'ac-servicos', 'Pet Care', 'INTERNAS/RSF_RP41_Pet_Care_HR.jpg');
-add('areas-comuns', 'ac-servicos', 'Beauty', 'INTERNAS/RSF_RP41_Beauty_HR.jpg');
+add('areas-comuns', 'ac-social', 'Lobby Social', 'INTERNAS/Lobby_Social.jpg');
+add('areas-comuns', 'ac-social', 'Espaço Gourmet', 'INTERNAS/Espaco_Gourmet.jpg');
+add('areas-comuns', 'ac-social', 'Salão de Festas', 'INTERNAS/Salao_de_Festas.jpg');
+add('areas-comuns', 'ac-social', 'Brinquedoteca', 'INTERNAS/Brinquedoteca.jpg');
+add('areas-comuns', 'ac-social', 'Sports Bar', 'INTERNAS/Sports_Bar.jpg');
+add('areas-comuns', 'ac-social', 'Games', 'INTERNAS/Games.jpg');
+add('areas-comuns', 'ac-coworking', 'Coworking', 'INTERNAS/Coworking.jpg');
+add('areas-comuns', 'ac-servicos', 'Delivery', 'INTERNAS/Delivery.jpg');
+add('areas-comuns', 'ac-servicos', 'Depósitos', 'EXTERNAS/Deposito.jpg');
+add('areas-comuns', 'ac-servicos', 'Bicicletário', 'INTERNAS/Bicicletario.jpg');
+add('areas-comuns', 'ac-servicos', 'Car Wash', 'INTERNAS/Car_Wash.jpg');
+add('areas-comuns', 'ac-servicos', 'Espaço Beleza', 'INTERNAS/Espaco_Beleza.jpg');
 
 // ═══ BEM-ESTAR ═══
-add('bem-estar', 'be-fitness', 'Academia', 'INTERNAS/RSF_RP41_Fitness_Ang_B_HR.jpg');
-add('bem-estar', 'be-fitness', 'Academia – Vista Panorâmica', 'INTERNAS/RSF_RP41_Fitness_Ang_D_HR.jpg');
-add('bem-estar', 'be-fitness', 'Sala de Ciclismo', 'INTERNAS/RSF_RP41_Ciclismo_HR.jpg');
-add('bem-estar', 'be-fitness', 'Pilates', 'INTERNAS/RSF_RP41_Pilates_HR.jpg');
-add('bem-estar', 'be-fitness', 'Fitness Externo', 'EXTERNAS/RSF_RP41_ST1_R05_21_Fitness externo.jpg');
-add('bem-estar', 'be-spa', 'Spa', 'INTERNAS/RSF_RP41_Spa_HR.jpg');
-add('bem-estar', 'be-spa', 'Sauna', 'INTERNAS/RSF_RP41_Sauna_HR.jpg');
-add('bem-estar', 'be-spa', 'Sala de Massagem', 'INTERNAS/RSF_RP41_Massagem_HR.jpg');
+add('bem-estar', 'be-fitness', 'Academia', 'INTERNAS/Academia.jpg');
+add('bem-estar', 'be-fitness', 'Academia – Vista 2', 'INTERNAS/Academia_02.jpg');
+add('bem-estar', 'be-fitness', 'Pilates', 'INTERNAS/Pilates.jpg');
+add('bem-estar', 'be-fitness', 'Sky Fitness', 'EXTERNAS/Sky_Fitness.jpg');
+add('bem-estar', 'be-spa', 'Sauna Panorâmica com Mergulho', 'EXTERNAS/Sauna_Panoramica_com_Mergulho.jpg');
+add('bem-estar', 'be-spa', 'Espaço Massagem', 'INTERNAS/Espaco_Massagem.jpg');
 
 // ═══ PLANTAS / pl-implantacao ═══
-plant('pl-implantacao', 'Implantação Geral', 'PLANTAS/IMPL GERAL_v2.jpg');
-plant('pl-implantacao', 'Implantação Rooftop', 'PLANTAS/RSF_RP41_FP1_R04_20_Implantacao_Rooftop.jpg');
-plant('pl-implantacao', 'Masterplan', 'MASTERPLAN/Masterplan.jpg');
+plant('pl-implantacao', 'Implantação Térreo', 'PLANTAS/Implantacao_Terreo.jpg');
+plant('pl-implantacao', 'Implantação Rooftop – 41º Andar', 'PLANTAS/Implantacao_Rooftop.jpg');
 
-// Cada metragem: planta humanizada + perspectiva (+ planta ampliada)
-// ═══ PLANTAS / pl-88 ═══
-plant('pl-88', 'Planta Tipo 06 – 88 m² · 2 vagas', 'PLANTAS/RSF_RP41_Tipo_06_HR.jpg');
-render('pl-88', 'Living – 88 m²', 'LIVING/RSF_RP41_Living_06_HR.jpg', '88 m²');
-plant('pl-88', 'Tipo 06 Ampliado – 88 m² · 2 vagas', 'PLANTAS/RSF_RP41_Tipo_06_Ampliado_HR.jpg');
+// Cada metragem: planta humanizada + perspectiva (quando houver) + planta ampliada
+// ═══ PLANTAS / pl-94-f3 ═══
+plant('pl-94-f3', 'Planta Final 3 – 94 m² · 3 suítes', 'PLANTAS/Planta_94m2_Final_3.jpg');
+render('pl-94-f3', 'Living do Decorado – 94 m²', 'LIVING/Living_Decorado_94m2.jpg', '94 m²');
+plant('pl-94-f3', 'Final 3 – Opção Sala Ampliada – 94 m²', 'PLANTAS/Planta_94m2_Final_3_Ampliada.jpg');
 
-// ═══ PLANTAS / pl-93 ═══
-plant('pl-93', 'Planta Tipo 03 – 93 m² · 2 vagas', 'PLANTAS/RSF_RP41_Tipo_03_HR.jpg');
-render('pl-93', 'Living – 93 m²', 'LIVING/RSF_RP41_Living_03_HR.jpg', '93 m²');
-plant('pl-93', 'Tipo 03 Ampliado – 93 m² · 2 vagas', 'PLANTAS/RSF_RP41_Tipo_03_Ampliado_HR.jpg');
+// ═══ PLANTAS / pl-94-f6 ═══
+plant('pl-94-f6', 'Planta Final 6 – 94 m² · 3 suítes', 'PLANTAS/Planta_94m2_Final_6.jpg');
+plant('pl-94-f6', 'Final 6 – Opção Sala Ampliada – 94 m²', 'PLANTAS/Planta_94m2_Final_6_Ampliada.jpg');
 
-// ═══ PLANTAS / pl-108 ═══
-plant('pl-108', 'Planta Tipo 01/05 – 108 m² · 2 vagas', 'PLANTAS/RSF_RP41_Tipo_01_05_HR.jpg');
-render('pl-108', 'Living – 108 m²', 'LIVING/RSF_RP41_Living_01_HR.jpg', '108 m²');
-plant('pl-108', 'Tipo 01/05 Ampliado – 108 m² · 2 vagas', 'PLANTAS/RSF_RP41_Tipo_01_05_Ampliado_HR.jpg');
+// ═══ PLANTAS / pl-118 ═══
+plant('pl-118', 'Planta Finais 1 e 2 – 118 m² · 3 suítes', 'PLANTAS/Planta_118m2_Finais_1_e_2.jpg');
+plant('pl-118', 'Finais 1 e 2 – Opção Sala Ampliada – 118 m²', 'PLANTAS/Planta_118m2_Finais_1_e_2_Ampliada.jpg');
 
-// ═══ PLANTAS / pl-122 ═══
-plant('pl-122', 'Planta Tipo 02/04 – 122 m² · 2 vagas', 'PLANTAS/RSF_RP41_Tipo_02_04_HR.jpg');
-render('pl-122', 'Living – 122 m²', 'LIVING/RSF_RP41_Living_02_HR.jpg', '122 m²');
-plant('pl-122', 'Tipo 02/04 Ampliado – 122 m² · 2 vagas', 'PLANTAS/RSF_RP41_Tipo_02_04_Ampliado_HR.jpg');
+// ═══ PLANTAS / pl-121 ═══
+plant('pl-121', 'Planta Finais 4 e 5 – 121 m² · 3 suítes', 'PLANTAS/Planta_121m2_Finais_4_e_5.jpg');
+render('pl-121', 'Living do Decorado – 121 m²', 'LIVING/Living_Decorado_121m2.jpg', '121 m²');
+plant('pl-121', 'Finais 4 e 5 – Opção Sala Ampliada – 121 m²', 'PLANTAS/Planta_121m2_Finais_4_e_5_Ampliada.jpg');
 
 // ═══ PLANTAS / pl-decorados ═══
-plant('pl-decorados', 'Planta Tipo Decorado 01', 'PLANTAS/RSF_RP41_Tipo_Decorado_01_HR.jpg');
-render('pl-decorados', 'Decorado 01', 'INTERNAS/RSF_RP41_Decorado_01_A4.jpg', 'Decorado');
-plant('pl-decorados', 'Planta Tipo Decorado 02', 'PLANTAS/RSF_RP41_Tipo_Decorado_02_HR copy.jpg');
-render('pl-decorados', 'Decorado 02 – Living e Cozinha', 'INTERNAS/RSF_RP41_Decorado_02_HR.jpg', 'Decorado');
+plant('pl-decorados', 'Planta Decorado – 94 m²', 'PLANTAS/Planta_Decorado_94m2.jpg');
+render('pl-decorados', 'Living do Decorado – 94 m²', 'LIVING/Living_Decorado_94m2.jpg', 'Decorado');
+plant('pl-decorados', 'Planta Decorado – 121 m²', 'PLANTAS/Planta_Decorado_121m2.jpg');
+render('pl-decorados', 'Living do Decorado – 121 m²', 'LIVING/Living_Decorado_121m2.jpg', 'Decorado');
 
 // Versão otimizada p/ o lightbox (assets/large/*.jpg, ~2560px) — os originais pesam 10–30 MB
 GALLERY_CONFIG.items.forEach(it => {

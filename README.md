@@ -1,11 +1,11 @@
-# Galeria — Eternity Residence
+# Galeria — Square Design Residence
 
 Galeria de imagens, plantas, vídeo, diferenciais e andamento de obra para injeção no 3DVista, hospedada no AWS S3.
 
-- **Repositório:** https://github.com/LuizUltratour/rsf-eternity
-- **S3:** `s3://skylineip/Tour Virtual/rsf/galeria-eternity/`
-- **Base pública:** `https://skylineip.s3.sa-east-1.amazonaws.com/Tour+Virtual/rsf/galeria-eternity/`
-- **Tema:** terracota (`#BC6C49`), fundo `assets/bg.png`, logo `assets/logo.png`, botões `assets/{close,voltar,proximo}-{normal,hover}.png`
+- **Repositório:** https://github.com/LuizUltratour/rsf-square
+- **S3:** `s3://skylineip/Tour Virtual/rsf/galeria-square/`
+- **Base pública:** `https://skylineip.s3.sa-east-1.amazonaws.com/Tour+Virtual/rsf/galeria-square/`
+- **Tema:** grafite (`#161819`) e branco, fundo `assets/bg.png`, logo `assets/logo.png`, botões `assets/{close,voltar,proximo}-{normal,pressed}.png`
 
 ## Estrutura
 
@@ -26,7 +26,7 @@ O S3 diferencia maiúsculas e minúsculas: os caminhos no código precisam ser i
 
 ## Plantas
 
-Submenus: Implantação · 88 m² · 93 m² · 108 m² · 122 m² · Decorados. Em cada metragem: planta humanizada, perspectiva (living) e planta ampliada.
+Submenus: Implantação · 94 m² Final 3 · 94 m² Final 6 · 118 m² · 121 m² · Decorados. Em cada metragem: planta humanizada, perspectiva (living do decorado, quando existe: 94 e 121) e planta ampliada.
 
 ## Adicionar imagem
 
@@ -47,7 +47,7 @@ render('pl-88', 'Título', 'LIVING/arquivo.jpg', '88 m²'); // perspectiva, no m
 ```js
 (function(){
   var s = document.createElement('script');
-  s.src = 'https://skylineip.s3.sa-east-1.amazonaws.com/Tour+Virtual/rsf/galeria-eternity/inject.js?v=' + Date.now();
+  s.src = 'https://skylineip.s3.sa-east-1.amazonaws.com/Tour+Virtual/rsf/galeria-square/inject.js?v=' + Date.now();
   document.head.appendChild(s);
 })();
 ```
@@ -57,4 +57,5 @@ Chamadas: `GaleriaImagens(1)`, `GaleriaPlantas(1)`, `AbrirGaleriaVideos(1)`, `Ab
 ## Pendências
 
 - Panoramas 360° (`assets/360/web/` e `assets/thumbs/360/`).
-- Andamento da obra: dados até 09/2026.
+- Andamento da obra: sem medição do Square ainda (`DATA` vazio em `obras.html`).
+- Masterplan: sem arquivo em `assets/` (item removido de Implantação).
