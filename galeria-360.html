@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>Galeria 360° — LIV</title>
+  <title>Galeria 360° — Beyond Residence</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
@@ -11,9 +11,9 @@
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     :root {
-      --bg: #12100B;
+      --bg: #4C4A49;
       --dark: #FFFFFF;
-      --gold: #A27560;
+      --gold: #FFFFFF;
       --border: rgba(255,255,255,0.28);
       --font-sans: 'Inter', system-ui, sans-serif;
     }
@@ -36,34 +36,34 @@
     #btn-close {
       pointer-events: auto; cursor: pointer; flex-shrink: 0;
       width: 45px; height: 45px; border: none; border-radius: 0; padding: 0;
-      background: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2045%2045%27%3E%3Ccircle%20cx%3D%2722.5%27%20cy%3D%2722.5%27%20r%3D%2721%27%20fill%3D%27%2312100B%27%20fill-opacity%3D%270.6%27%20stroke%3D%27%23A27560%27%20stroke-width%3D%271.5%27%2F%3E%3Cpath%20d%3D%27M16%2016l13%2013M29%2016L16%2029%27%20stroke%3D%27%23FFFFFF%27%20stroke-width%3D%271.8%27%20stroke-linecap%3D%27round%27%2F%3E%3C%2Fsvg%3E") center/100% 100% no-repeat;
+      background: url(assets/close-normal.png) center/100% 100% no-repeat;
     }
-    #btn-close:active { background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2045%2045%27%3E%3Ccircle%20cx%3D%2722.5%27%20cy%3D%2722.5%27%20r%3D%2721%27%20fill%3D%27%23A27560%27%20fill-opacity%3D%271%27%20stroke%3D%27%23A27560%27%20stroke-width%3D%271.5%27%2F%3E%3Cpath%20d%3D%27M16%2016l13%2013M29%2016L16%2029%27%20stroke%3D%27%23FFFFFF%27%20stroke-width%3D%271.8%27%20stroke-linecap%3D%27round%27%2F%3E%3C%2Fsvg%3E"); }
-    @media (hover: hover) { #btn-close:hover { background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2045%2045%27%3E%3Ccircle%20cx%3D%2722.5%27%20cy%3D%2722.5%27%20r%3D%2721%27%20fill%3D%27%23A27560%27%20fill-opacity%3D%271%27%20stroke%3D%27%23A27560%27%20stroke-width%3D%271.5%27%2F%3E%3Cpath%20d%3D%27M16%2016l13%2013M29%2016L16%2029%27%20stroke%3D%27%23FFFFFF%27%20stroke-width%3D%271.8%27%20stroke-linecap%3D%27round%27%2F%3E%3C%2Fsvg%3E"); } }
+    #btn-close:active { background-image: url(assets/close-pressed.png); }
+    @media (hover: hover) { #btn-close:hover { background-image: url(assets/close-pressed.png); } }
 
     /* ── lista de miniaturas (lateral esquerda, com scroll) ── */
     #strip-wrap { position: fixed; left: 14px; top: 84px; bottom: 16px; z-index: 20; width: 158px; display: flex; align-items: flex-start; pointer-events: none; --left: 14px; transition: transform 0.35s ease; }
     #strip-wrap.collapsed { transform: translateX(calc(-100% - var(--left))); }
     #strip-toggle {
       position: absolute; top: 0; left: 100%; width: 30px; height: 60px; padding: 0; cursor: pointer; pointer-events: auto;
-      background: #12100B; border: 1px solid rgba(162,117,96,0.7); border-left: none; box-shadow: 0 6px 20px rgba(0,0,0,0.4);
+      background: #4C4A49; border: 1px solid rgba(255,255,255,0.7); border-left: none; box-shadow: 0 6px 20px rgba(0,0,0,0.4);
       display: flex; align-items: center; justify-content: center;
     }
     #strip-toggle svg { width: 18px; height: 18px; fill: none; stroke: #fff; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; transition: transform 0.35s ease; }
     #strip-wrap.collapsed #strip-toggle svg { transform: rotate(180deg); }
-    @media (hover: hover) { #strip-toggle:hover { background: #A27560; } }
+    @media (hover: hover) { #strip-toggle:hover { background: #FFFFFF; } }
     #strip {
-      pointer-events: auto; width: 100%; max-height: 100%; background: #12100B; border: 1px solid rgba(255,255,255,0.18); box-shadow: 0 6px 20px rgba(0,0,0,0.4); display: flex; flex-direction: column; gap: 8px; overflow-y: auto; overflow-x: hidden;
+      pointer-events: auto; width: 100%; max-height: 100%; background: #4C4A49; border: 1px solid rgba(255,255,255,0.18); box-shadow: 0 6px 20px rgba(0,0,0,0.4); display: flex; flex-direction: column; gap: 8px; overflow-y: auto; overflow-x: hidden;
       padding: 10px; scrollbar-width: thin; scrollbar-color: rgba(255,255,255,0.5) transparent;
       -webkit-overflow-scrolling: touch; overscroll-behavior: contain; touch-action: pan-y;
     }
 
     /* ── Barra de rolagem: fina, em pílula, cor do projeto ── */
-    #strip { scrollbar-width: thin; scrollbar-color: rgba(162,117,96,0.85) transparent; }
+    #strip { scrollbar-width: thin; scrollbar-color: rgba(255,255,255,0.85) transparent; }
     #strip::-webkit-scrollbar { width: 12px; height: 12px; }
     #strip::-webkit-scrollbar-track { background: rgba(255,255,255,0.06); margin: 6px 0; }
-    #strip::-webkit-scrollbar-thumb { background: rgba(162,117,96,0.85); background-clip: padding-box; border: 4px solid transparent; border-radius: 999px; min-height: 48px; transition: background 0.2s; }
-    #strip::-webkit-scrollbar-thumb:hover { background: #B98C77; background-clip: padding-box; border-width: 3px; }
+    #strip::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.85); background-clip: padding-box; border: 4px solid transparent; border-radius: 999px; min-height: 48px; transition: background 0.2s; }
+    #strip::-webkit-scrollbar-thumb:hover { background: #FFFFFF; background-clip: padding-box; border-width: 3px; }
     #strip::-webkit-scrollbar-corner { background: transparent; }
     .th {
       flex: 0 0 auto; width: 100%; cursor: pointer; opacity: 0.75; border: 2px solid #fff;
@@ -81,7 +81,7 @@
     }
     .hs-arrow .arr {
       position: absolute; inset: 8px; border-radius: 50%;
-      background: rgba(18,16,11,0.88); border: 2px solid #A27560;
+      background: rgba(76,74,73,0.88); border: 2px solid #FFFFFF;
       display: flex; align-items: center; justify-content: center;
       box-shadow: 0 4px 14px rgba(0,0,0,0.45);
       animation: arrBeat 1.6s ease-in-out infinite;
@@ -107,13 +107,13 @@
     /* ── modo editor (?edit=1) ── */
     #editor {
       display: none; position: fixed; top: 74px; right: 14px; z-index: 30; width: 310px; max-height: calc(100vh - 150px); overflow-y: auto;
-      background: rgba(18,16,11,0.95); border: 1px solid var(--border); padding: 12px; font-size: 12px; line-height: 1.45;
+      background: rgba(76,74,73,0.95); border: 1px solid var(--border); padding: 12px; font-size: 12px; line-height: 1.45;
     }
     body.edit #editor { display: block; }
     #editor h3 { font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 6px; color: var(--gold); }
     #editor p { opacity: 0.85; margin-bottom: 8px; }
-    #editor select, #editor textarea, #editor button { width: 100%; font: 12px var(--font-sans); padding: 7px; margin-bottom: 6px; border: 1px solid var(--border); background: #12100B; color: #fff; }
-    #editor button { cursor: pointer; background: var(--gold); border-color: var(--gold); color: #12100B; font-weight: 600; }
+    #editor select, #editor textarea, #editor button { width: 100%; font: 12px var(--font-sans); padding: 7px; margin-bottom: 6px; border: 1px solid var(--border); background: #4C4A49; color: #fff; }
+    #editor button { cursor: pointer; background: var(--gold); border-color: var(--gold); color: #4C4A49; font-weight: 600; }
     #editor button.sec { background: transparent; color: #fff; border-color: var(--border); }
     #editor button:disabled { opacity: 0.4; cursor: default; }
     #editor label { display: flex; gap: 6px; align-items: center; margin-bottom: 8px; cursor: pointer; }
@@ -129,6 +129,7 @@
       .th span { font-size: 9px; }
       #editor { width: calc(100vw - 150px); max-height: 45vh; top: auto; bottom: 8px; left: 130px; right: 8px; }
     }
+    body { background: var(--bg) url(assets/bg.png) center/cover no-repeat; }
   </style>
 </head>
 <body>
@@ -173,7 +174,7 @@
 // (originais .png ficam só no S3). Miniaturas em assets/thumbs/360/.
 // ================================================================
 const SCENES = [
-  // Panoramas do LIV ainda não entregues. Formato:
+  // Panoramas do Beyond ainda não entregues. Formato:
   // { id:'s01', title:'Acesso Principal', file:'scene-01' },   // → assets/360/web/scene-01.jpg e assets/thumbs/360/scene-01.jpg
 ];
 
@@ -189,7 +190,7 @@ const LINKS = {
 const $ = id => document.getElementById(id);
 const params = new URLSearchParams(location.search);
 const EDIT = params.get('edit') === '1';
-const LS_KEY = 'g360-links-liv-stay';
+const LS_KEY = 'g360-links-beyond';
 const byId = Object.fromEntries(SCENES.map(s => [s.id, s]));
 const enc = f => 'assets/360/web/' + encodeURIComponent(f) + '.jpg';
 const encT = f => 'assets/thumbs/360/' + encodeURIComponent(f) + '.jpg';
@@ -357,7 +358,7 @@ if (EDIT) {
 
 // ── init ─────────────────────────────────────────────────────────
 if (!SCENES.length) {
-  document.body.insertAdjacentHTML('beforeend', '<div style="position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;padding:24px"><p style="font-size:20px;font-weight:500;letter-spacing:.04em">Galeria 360°</p><p style="font-size:13px;opacity:.7">Os panoramas 360° do LIV estarão disponíveis em breve.</p></div>');
+  document.body.insertAdjacentHTML('beforeend', '<div style="position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;padding:24px"><p style="font-size:20px;font-weight:500;letter-spacing:.04em">Galeria 360°</p><p style="font-size:13px;opacity:.7">Os panoramas 360° do Beyond estarão disponíveis em breve.</p></div>');
   $('strip-wrap').style.display = 'none';
 } else {
 renderStrip();

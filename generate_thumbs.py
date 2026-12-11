@@ -24,7 +24,7 @@ TARGETS = [
     (os.path.join(ASSETS, 'large'), 2560, 88),
 ]
 SKIP_DIRS = {'thumbs', 'large', 'videos', '360', 'lib'}
-SKIP_NAME = re.compile(r'^(close|logo|voltar|proximo)', re.I)
+SKIP_NAME = re.compile(r'^(bg|close|logo|voltar|proximo)', re.I)
 FORCE = '--force' in sys.argv
 
 # Arquivos grandes (planta 6000 px etc.) não devem acionar o limite de segurança do Pillow
