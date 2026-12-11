@@ -1,11 +1,11 @@
 (function (w, d) {
   'use strict';
 
-  var GALLERY_URL        = 'https://skylineip.s3.sa-east-1.amazonaws.com/Tour+Virtual/rsf/galeria-beyond/index.html';
-  var VIDEO_GALLERY_URL  = 'https://skylineip.s3.sa-east-1.amazonaws.com/Tour+Virtual/rsf/galeria-beyond/video-gallery.html';
-  var GALERIA_360_URL    = 'https://skylineip.s3.sa-east-1.amazonaws.com/Tour+Virtual/rsf/galeria-beyond/galeria-360.html';
-  var DIFERENCIAIS_URL   = 'https://skylineip.s3.sa-east-1.amazonaws.com/Tour+Virtual/rsf/galeria-beyond/diferenciais.html';
-  var OBRAS_URL          = 'https://skylineip.s3.sa-east-1.amazonaws.com/Tour+Virtual/rsf/galeria-beyond/obras.html';
+  var GALLERY_URL        = 'https://skylineip.s3.sa-east-1.amazonaws.com/Tour+Virtual/rsf/galeria-duo/index.html';
+  var VIDEO_GALLERY_URL  = 'https://skylineip.s3.sa-east-1.amazonaws.com/Tour+Virtual/rsf/galeria-duo/video-gallery.html';
+  var GALERIA_360_URL    = 'https://skylineip.s3.sa-east-1.amazonaws.com/Tour+Virtual/rsf/galeria-duo/galeria-360.html';
+  var DIFERENCIAIS_URL   = 'https://skylineip.s3.sa-east-1.amazonaws.com/Tour+Virtual/rsf/galeria-duo/diferenciais.html';
+  var OBRAS_URL          = 'https://skylineip.s3.sa-east-1.amazonaws.com/Tour+Virtual/rsf/galeria-duo/obras.html';
 
   var overlay    = null;
   var msgHandler = null;
@@ -32,7 +32,7 @@
 
     var iframe = d.createElement('iframe');
     iframe.src  = GALLERY_URL + '?mode=' + encodeURIComponent(mode || 'imagens');
-    iframe.style.cssText = 'width:100%;height:100%;border:none;display:block;background:#4C4A49;';
+    iframe.style.cssText = 'width:100%;height:100%;border:none;display:block;background:#001A50;';
     iframe.setAttribute('allow', 'fullscreen');
 
     overlay.appendChild(iframe);
@@ -113,7 +113,7 @@
 
     var iframe = d.createElement('iframe');
     iframe.src = GALERIA_360_URL + '?v=' + Date.now();
-    iframe.style.cssText = 'width:100%;height:100%;border:none;display:block;background:#4C4A49;';
+    iframe.style.cssText = 'width:100%;height:100%;border:none;display:block;background:#001A50;';
     iframe.setAttribute('allow', 'fullscreen; gyroscope; accelerometer');
 
     overlay.appendChild(iframe);
@@ -140,7 +140,7 @@
 
     var iframe = d.createElement('iframe');
     iframe.src = DIFERENCIAIS_URL + '?v=' + Date.now();
-    iframe.style.cssText = 'width:100%;height:100%;border:none;display:block;background:#4C4A49;';
+    iframe.style.cssText = 'width:100%;height:100%;border:none;display:block;background:#001A50;';
     iframe.setAttribute('allow', 'fullscreen');
 
     overlay.appendChild(iframe);
@@ -152,7 +152,7 @@
     w.addEventListener('message', msgHandler);
   };
 
-  // AbrirObras(1) → abre o andamento da obra (obras.html — Beyond)
+  // AbrirObras(1) → abre o andamento da obra (obras.html — DUO)
   // AbrirObras(0) → fecha
   w.AbrirObras = function (show) {
     if (show !== 1) { _close(); return; }
@@ -167,7 +167,7 @@
 
     var iframe = d.createElement('iframe');
     iframe.src = OBRAS_URL + '?v=' + Date.now();
-    iframe.style.cssText = 'width:100%;height:100%;border:none;display:block;background:#4C4A49;';
+    iframe.style.cssText = 'width:100%;height:100%;border:none;display:block;background:#001A50;';
     iframe.setAttribute('allow', 'fullscreen');
 
     overlay.appendChild(iframe);

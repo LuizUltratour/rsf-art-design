@@ -1,11 +1,11 @@
-# Galeria — Beyond Residence
+# Galeria — DUO Stay Residence
 
 Galeria de imagens, plantas, vídeo, diferenciais e andamento de obra para injeção no 3DVista, hospedada no AWS S3.
 
-- **Repositório:** https://github.com/LuizUltratour/rsf-beyond
-- **S3:** `s3://skylineip/Tour Virtual/rsf/galeria-beyond/`
-- **Base pública:** `https://skylineip.s3.sa-east-1.amazonaws.com/Tour+Virtual/rsf/galeria-beyond/`
-- **Tema:** `#4C4A49` e branco, fundo `assets/bg.png`, botões `assets/{close,voltar,proximo}-{normal,pressed}.png`
+- **Repositório:** https://github.com/LuizUltratour/rsf-duo
+- **S3:** `s3://skylineip/Tour Virtual/rsf/galeria-duo/`
+- **Base pública:** `https://skylineip.s3.sa-east-1.amazonaws.com/Tour+Virtual/rsf/galeria-duo/`
+- **Tema:** azul-marinho com gradiente neon, fundo `assets/bg.png`, botões `assets/{close,voltar,proximo}-{normal,pressed}.png`
 
 ## Estrutura
 
@@ -17,7 +17,7 @@ diferenciais.html     conceito, localização, lazer, plantas e informações le
 obras.html            andamento da obra (preencher DATA e GERADO_EM a cada medição)
 inject.js             loader para o 3DVista
 assets/
-  FACHADA E VOO/  EXTERNAS/  INTERNAS/  LIVING/  MASTERPLAN/  PLANTAS/  VIDEO/
+  EXTERNAS/  INTERNAS/  FACHADA E PORTARIA/  IMPLANTAÇÃO/  MASTERPLAN/  PLANTAS E LIVINGS/  VIDEO/   originais
   thumbs/   gerado (900 px)   — grade
   large/    gerado (2560 px)  — lightbox
 ```
@@ -26,14 +26,13 @@ O S3 diferencia maiúsculas e minúsculas: os caminhos no código precisam ser i
 
 ## Adicionar imagem
 
-1. Coloque o JPG na pasta correspondente em `assets/`.
-2. Rode `./generate_thumbs.ps1`.
-3. Acrescente uma linha em `index.html`:
+1. Coloque o original em `assets/` (EXTERNAS, INTERNAS, FACHADA E PORTARIA, IMPLANTAÇÃO, MASTERPLAN ou PLANTAS E LIVINGS).
+2. Rode `./generate_thumbs.ps1`. Ele grava em `thumbs/` e `large/` nas pastas padrão (FACHADA E VOO, EXTERNAS, INTERNAS, LIVING, MASTERPLAN, PLANTAS). Subpastas `ANTERIORES` são ignoradas.
+3. Acrescente uma linha em `index.html` usando o caminho padrão:
 
 ```js
-add('lazer', 'lz-piscinas', 'Título', 'EXTERNAS/arquivo.jpg');      // render
-plant('pl-43', 'Título', 'PLANTAS/arquivo.jpg', 'Subtítulo');       // planta
-render('pl-43', 'Título', 'LIVING/arquivo.jpg', 'Subtítulo');       // render dentro de Plantas
+add('lazer', 'lz-piscinas', 'Título', 'EXTERNAS/arquivo.jpg');
+plant('pl-tipos', 'Título', 'PLANTAS/arquivo.jpg');
 ```
 
 4. Rode `./deploy.ps1` (`-QuickHtml` atualiza só `index.html` e `inject.js`). O deploy não apaga arquivos já publicados.
@@ -43,7 +42,7 @@ render('pl-43', 'Título', 'LIVING/arquivo.jpg', 'Subtítulo');       // render 
 ```js
 (function(){
   var s = document.createElement('script');
-  s.src = 'https://skylineip.s3.sa-east-1.amazonaws.com/Tour+Virtual/rsf/galeria-beyond/inject.js?v=' + Date.now();
+  s.src = 'https://skylineip.s3.sa-east-1.amazonaws.com/Tour+Virtual/rsf/galeria-duo/inject.js?v=' + Date.now();
   document.head.appendChild(s);
 })();
 ```
@@ -53,4 +52,6 @@ Chamadas: `GaleriaImagens(1)`, `GaleriaPlantas(1)`, `AbrirGaleriaVideos(1)`, `Ab
 ## Pendências
 
 - Panoramas 360° (`assets/360/web/` e `assets/thumbs/360/`).
-- Planta tipo Bloco B 75,20 m² sem sala ampliada: não está em `assets/PLANTAS/`.
+- Andamento da obra: sem medições do DUO (`obras.html` mostra aviso).
+- Diferenciais: faltam localização, conceito e informações legais (incorporadora, registro, site).
+- Masterplan: o original tem "SUBSTITUIR" no nome.

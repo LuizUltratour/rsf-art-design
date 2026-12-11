@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Diferenciais — Beyond Residence</title>
+  <title>Diferenciais — DUO Stay Residence</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
@@ -11,11 +11,11 @@
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
     :root {
-      /* Beyond — #4C4A49 · #FFFFFF */
-      --bg: #4C4A49;
-      --surface: #575554;
+      /* DUO — azul-marinho e gradiente neon */
+      --bg: #001A50;
+      --surface: #0A2763;
       --accent: #FFFFFF;
-      --accent-light: #D0CECD;
+      --accent-light: #FFD9C4;
       --text: #FFFFFF;
       --text-soft: rgba(255,255,255,0.68);
       --line: rgba(255,255,255,0.45);
@@ -52,9 +52,9 @@
     #hero {
       position: relative; max-width: none; padding: 0;
       min-height: 100vh; display: flex; align-items: center; justify-content: center; text-align: center;
-      background: #000 center/cover no-repeat url('assets/large/FACHADA E VOO/JDI_ST_R04_02_Portaria_B (3).jpg');
+      background: #000 center/cover no-repeat url('assets/large/FACHADA E VOO/MACK32_ST_R02_03_Portaria.jpg');
     }
-    #hero::before { content: ''; position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(76,74,73,0.78) 0%, rgba(76,74,73,0.62) 45%, rgba(76,74,73,0.97) 100%); }
+    #hero::before { content: ''; position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(0,16,52,0.78) 0%, rgba(0,16,52,0.62) 45%, rgba(0,16,52,0.97) 100%); }
     .hero-in { position: relative; padding: 24px; }
     .hero-in img { display: block; width: min(640px, 80vw); height: auto; margin: 0 auto clamp(18px, 3vw, 36px); }
     .hero-sub { font-family: var(--font-serif); font-size: clamp(14px, 1.6vw, 20px); letter-spacing: 0.5em; text-transform: uppercase; color: var(--text); margin-bottom: clamp(30px, 5vw, 60px); padding-left: 0.5em; }
@@ -108,7 +108,7 @@
       border: none !important; border-radius: 0 !important; width: 45px !important; height: 45px !important; padding: 0; cursor: pointer;
       color: transparent; background: url(assets/close-normal.png) center/100% 100% no-repeat;
     }
-    #btn-close:active, #btn-close:hover { background-image: url(assets/close-normal.png); }
+    #btn-close:active, #btn-close:hover { background-image: url(assets/close-pressed.png); }
 
     /* ── SCROLL HINT ── */
     #scroll-hint {
@@ -139,6 +139,16 @@
       html { scroll-behavior: auto; }
       .scroll-track::after, .scroll-arrow { animation: none; }
     }
+
+    /* ══════════════ DUO Stay Residence ══════════════ */
+    body { background: var(--bg) url(assets/bg.png) center/cover no-repeat; }
+    .rule { height: 2px; background: linear-gradient(90deg, #D6249F, #EF3E2F, #F5B40A); box-shadow: 0 0 10px rgba(239,62,47,0.75); }
+    .eyebrow, .card .sub, .unit .kind, .card li::before { color: #FF8A3D; }
+    .card { background: rgba(10,39,99,0.72); border-top: none; border-radius: 4px; position: relative; }
+    .card::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 2px; background: linear-gradient(90deg, #D6249F, #EF3E2F, #F5B40A); }
+    .unit { border-radius: 4px; background: rgba(0,26,80,0.55); }
+    .legal { background: rgba(0,10,34,0.7); }
+    #progress { background: linear-gradient(90deg, #D6249F, #EF3E2F, #F5B40A); height: 3px; }
   </style>
 </head>
 <body>
@@ -159,105 +169,63 @@
   <!-- Capa -->
   <section id="hero">
     <div class="hero-in">
-      <img src="assets/logo.png" alt="Beyond Residence" draggable="false">
-      <p class="hero-tag">Mais que uma vista, um horizonte sem limites</p>
+      <img src="assets/logo.png" alt="DUO Stay Residence" draggable="false">
     </div>
-  </section>
-
-  <!-- Conceito -->
-  <section>
-    <div class="concept">
-      <div>
-        <p class="eyebrow">Conceito</p>
-        <div class="rule"></div>
-        <h2>Um jeito de viver à frente do seu tempo.</h2>
-      </div>
-      <ul>
-        <li>Localizado em um dos pontos mais altos de Alphaville.</li>
-        <li>Modernidade, tecnologia, design, conforto e sofisticação.</li>
-        <li>Um refúgio onde a calma e a exclusividade fluem como a própria água.</li>
-        <li>No rooftop, céu e horizonte celebram a vida em sua forma mais elevada.</li>
-      </ul>
-    </div>
-  </section>
-
-  <!-- Localização -->
-  <section>
-    <p class="eyebrow">Localização</p>
-    <h2>Conectado ao melhor de Alphaville.</h2>
-    <p class="addr">Alphaville · Barueri/SP</p>
-    <div class="poi">
-      <div class="poi-item"><b>Universidade e Colégio Mackenzie</b><span>Ao lado</span></div>
-      <div class="poi-item"><b>Academia Bluefit</b><span>200 m · 1 min</span></div>
-      <div class="poi-item"><b>Alphaville Tênis Clube (ATC)</b><span>1,6 km · 3 min</span></div>
-      <div class="poi-item"><b>Hospital São Luiz</b><span>2,5 km · 5 min</span></div>
-      <div class="poi-item"><b>Cobasi</b><span>1,9 km · 5 min</span></div>
-      <div class="poi-item"><b>Escola Morumbi Alphaville</b><span>4,3 km · 5 min</span></div>
-      <div class="poi-item"><b>Academia Bodytech</b><span>1,7 km · 6 min</span></div>
-      <div class="poi-item"><b>Sams Club / Carrefour</b><span>1,9 km · 6 min</span></div>
-      <div class="poi-item"><b>Shopping Tamboré</b><span>2,1 km · 6 min</span></div>
-      <div class="poi-item"><b>Centro Comercial de Alphaville</b><span>3 km · 6 min</span></div>
-      <div class="poi-item"><b>Castello Branco</b><span>3,2 km · 6 min</span></div>
-      <div class="poi-item"><b>RodoAnel</b><span>4 km · 6 min</span></div>
-      <div class="poi-item"><b>UNIP – Colégio Objetivo</b><span>4 km · 6 min</span></div>
-      <div class="poi-item"><b>Hospital Albert Einstein</b><span>2,7 km · 7 min</span></div>
-      <div class="poi-item"><b>Laboratório Fleury Alphaville</b><span>2,9 km · 9 min</span></div>
-      <div class="poi-item"><b>Shopping Iguatemi Alphaville</b><span>3 km · 9 min</span></div>
-      <div class="poi-item"><b>Alameda Rio Negro</b><span>4,6 km · 12 min</span></div>
-    </div>
-    <p class="note">Foto aérea da região / Fotomontagem do empreendimento / Imagem meramente ilustrativa / Fonte: Google Maps.</p>
   </section>
 
   <!-- Lazer -->
   <section>
     <p class="eyebrow">Lazer e serviços</p>
-    <h2>Um refúgio além do comum.</h2>
+    <div class="rule"></div>
+    <h2>Diferenciais do empreendimento.</h2>
     <div class="cols">
       <div class="card">
-        <h3>Chegada e social</h3>
-        <p class="sub">Implantação</p>
+        <h3>Social e trabalho</h3>
+        <p class="sub">Áreas comuns</p>
         <ol>
-          <li>Acesso de pedestres</li>
-          <li>Acesso de veículos</li>
           <li>Lobby</li>
-          <li>Fire Lounge</li>
-          <li>Work Lounge</li>
           <li>Hall Social</li>
-          <li>Coworking</li>
-          <li>Sports Bar</li>
           <li>Salão de Festas</li>
-          <li>Espaço Gamer</li>
-          <li>Brinquedoteca</li>
-          <li>Espaço Beleza</li>
+          <li>Restaurante</li>
+          <li>Sports Bar</li>
+          <li>Cinema</li>
+          <li>Podcast</li>
+          <li>VIP Space</li>
+          <li>Coworking Multiuso</li>
+          <li>Sala de Reunião</li>
         </ol>
       </div>
       <div class="card">
-        <h3>Lazer</h3>
+        <h3>Lazer e bem-estar</h3>
         <p class="sub">Águas, esportes e convivência</p>
-        <ol style="--start:13" start="13">
-          <li>Pool Indoor</li>
-          <li>Piscina Infantil</li>
-          <li>Parque das Águas</li>
-          <li>Solário</li>
-          <li>Sauna</li>
+        <ol style="--start:11" start="11">
           <li>Piscina Adulto</li>
-          <li>Pet Club</li>
-          <li>Quadra de Beach Tennis</li>
-          <li>Churrasqueira</li>
+          <li>Piscina Rooftop</li>
+          <li>Piscina Coberta</li>
+          <li>Beach Tennis</li>
+          <li>Quadra de Pickleball</li>
+          <li>Fire Place</li>
+          <li>Space Family</li>
           <li>Playground</li>
-          <li>Quadra Poliesportiva</li>
+          <li>Churrasqueira</li>
+          <li>Pet Place</li>
         </ol>
       </div>
       <div class="card">
-        <h3>Rooftop</h3>
-        <p class="sub">32º andar</p>
-        <ol style="--start:24" start="24">
-          <li>Private Experience</li>
-          <li>Sky Bar</li>
-          <li>Espaço Gourmet</li>
+        <h3>Saúde e serviços</h3>
+        <p class="sub">Fitness, spa e conveniência</p>
+        <ol style="--start:21" start="21">
           <li>Academia</li>
-          <li>Sky Fitness</li>
-          <li>Mirante</li>
+          <li>Yoga</li>
+          <li>Wellness</li>
+          <li>Ofurô</li>
+          <li>Sauna</li>
+          <li>Mini Market</li>
+          <li>Delivery</li>
+          <li>Lavanderia</li>
+          <li>Bicicletário</li>
+          <li>Car Wash</li>
+          <li>Droneport</li>
         </ol>
       </div>
     </div>
@@ -266,23 +234,22 @@
   <!-- Plantas -->
   <section>
     <p class="eyebrow">Plantas</p>
-    <h2>Projetado para inspirar cada instante.</h2>
+    <div class="rule"></div>
+    <h2>Metragens.</h2>
     <div class="units">
-      <div class="unit"><div class="m2">43<sup>m²</sup></div><p class="kind">Finais 01 e 02</p><p>43,07 m². Blocos A e B, do 1º ao 31º pavimento.</p></div>
-      <div class="unit"><div class="m2">56<sup>m²</sup></div><p class="kind">Finais 05 e 06</p><p>56,46 m². Blocos A e B, do 1º ao 31º pavimento. Opção de sala ampliada.</p></div>
-      <div class="unit"><div class="m2">75<sup>m²</sup></div><p class="kind">Finais 03 e 04 · Bloco B</p><p>75,20 m². Do 1º ao 31º pavimento. Opção de sala ampliada.</p></div>
-      <div class="unit"><div class="m2">79<sup>m²</sup></div><p class="kind">Finais 03 e 04 · Bloco A</p><p>79,22 m². Do 1º ao 31º pavimento. Opção de sala ampliada.</p></div>
+      <div class="unit"><div class="m2">31<sup>m²</sup></div><p class="kind">Finais 06, 07 e 08</p><p>31,40 m².</p></div>
+      <div class="unit"><div class="m2">32<sup>m²</sup></div><p class="kind">Final 01</p><p>32,36 m².</p></div>
+      <div class="unit"><div class="m2">33<sup>m²</sup></div><p class="kind">Final 04</p><p>33,40 m².</p></div>
+      <div class="unit"><div class="m2">35<sup>m²</sup></div><p class="kind">Final 02</p><p>35,06 m².</p></div>
+      <div class="unit"><div class="m2">39<sup>m²</sup></div><p class="kind">Finais 03 e 05</p><p>39,50 m².</p></div>
     </div>
-    <p class="note">A opção de planta ampliada deve ser informada no ato da compra. Móveis, objetos, pisos, rodapés, molduras, sancas e alguns pontos de iluminação são sugestões de decoração e não integram o imóvel. Consulte o memorial descritivo.</p>
+    <p class="note">Móveis, objetos e acabamentos das imagens são sugestões de decoração. Consulte o memorial descritivo.</p>
   </section>
 
-  <!-- Informações legais -->
   <section class="legal">
     <div class="legal-in">
-      <div class="brand"><img src="assets/logo.png" alt="Beyond Residence" draggable="false"></div>
-      <p><b>Informações legais</b> — O projeto encontra-se aprovado na Prefeitura e somente será comercializado após o registro da incorporação. Incorporação: JDI8 Empreendimentos SPE Ltda., Rua Rubem Braga, 58, 3º andar, sala 304, Melville Empresarial II, Barueri/SP, CEP 06485-365. Intermediação: Direções Consultoria Imobiliária Ltda., CRECI 34412-J, Av. Santo Antônio, 1453, sala 1202, Bela Vista, Osasco/SP.</p>
-      <p><b>Importante</b> — As informações deste material não são parte integrante de qualquer contrato. As áreas de lazer serão entregues conforme o memorial descritivo. Ilustrações, fotos, mobiliário, vegetação e peças de decoração têm caráter exclusivamente promocional, por se tratar de bem a ser construído. As condições de comercialização, os projetos e as especificações são os constantes nos contratos e memoriais a serem firmados com os adquirentes. As áreas mencionadas são aproximadas e podem variar de acordo com o projeto final e a unidade.</p>
-      <p class="site">BEYONDRESIDENCE.COM.BR</p>
+      <div class="brand"><img src="assets/logo.png" alt="DUO Stay Residence" draggable="false"></div>
+      <p><b>Importante</b> — Ilustrações, fotos, mobiliário, vegetação e peças de decoração têm caráter exclusivamente promocional, por se tratar de bem a ser construído. As áreas mencionadas são aproximadas e podem variar de acordo com o projeto final e a unidade.</p>
     </div>
   </section>
 

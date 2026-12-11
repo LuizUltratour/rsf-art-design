@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Galeria — Beyond Residence</title>
+  <title>Galeria — DUO Stay Residence</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
@@ -11,16 +11,16 @@
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
     :root {
-      /* Beyond — primária #4C4A49 · secundária #FFFFFF */
-      --bg: #4C4A49;             /* primária — fundo */
-      --surface: #575554;        /* superfície de card (primária +luz) */
-      --surface-2: #5E5C5B;      /* superfície elevada / hover */
+      /* DUO — azul-marinho e gradiente neon (assets/bg.png) */
+      --bg: #001A50;             /* primária — fundo */
+      --surface: #0A2763;        /* superfície de card (primária +luz) */
+      --surface-2: #123274;      /* superfície elevada / hover */
       --dark: #FFFFFF;           /* terciária — texto / foreground */
       --text-soft: rgba(255,255,255,0.68);
       --border: rgba(255,255,255,0.12);
       --border-strong: rgba(255,255,255,0.28);
       --accent: #FFFFFF;         /* secundária — destaque / estado ativo */
-      --accent-ink: #4C4A49;     /* texto sobre fundo de destaque */
+      --accent-ink: #001A50;     /* texto sobre fundo de destaque */
       --accent-soft: rgba(255,255,255,0.18);
       --white: #FFFFFF;
       --font-serif: 'Cormorant Garamond', Georgia, serif;
@@ -227,7 +227,7 @@
       position: absolute;
       bottom: 0; left: 0; right: 0;
       padding: 32px 14px 13px;
-      background: linear-gradient(to top, rgba(20,19,19,0.94) 0%, rgba(20,19,19,0.55) 58%, transparent 100%);
+      background: linear-gradient(to top, rgba(1,6,28,0.94) 0%, rgba(1,6,28,0.55) 58%, transparent 100%);
       color: var(--dark);
       opacity: 0;
       transition: opacity 0.35s ease;
@@ -447,7 +447,7 @@
       position: absolute;
       bottom: 14px; left: 14px;
       padding: 4px 12px;
-      background: rgba(76,74,73,0.82);
+      background: rgba(0,16,52,0.82);
       color: var(--dark);
       font-size: 9.5px;
       font-weight: 500;
@@ -486,7 +486,7 @@
     .cob-hint {
       font-size: 10px;
       letter-spacing: 0.05em;
-      color: rgba(76,74,73,0.5);
+      color: rgba(0,16,52,0.5);
       text-transform: uppercase;
     }
 
@@ -520,7 +520,7 @@
       z-index: 9000;
       display: flex;
       flex-direction: column;
-      background: rgba(76,74,73,0.98);
+      background: rgba(0,16,52,0.98);
       opacity: 0;
       pointer-events: none;
       transition: opacity 0.3s ease;
@@ -825,7 +825,7 @@
       --border: rgba(255,255,255,0.14);
       --border-strong: rgba(255,255,255,0.36);
       --accent-soft: rgba(255,255,255,0.20);
-      --glass: rgba(76,74,73,0.90);
+      --glass: rgba(0,16,52,0.90);
     }
 
     /* Barra superior fixa (vidro escuro) */
@@ -867,7 +867,7 @@
     .g-card, .g-card.is-plant { background: var(--surface-2); border: none; border-radius: 20px; box-shadow: 0 10px 28px rgba(0,0,0,0.30); }
     .g-card.is-plant { background: #000; }
     .g-card:hover { border: none; transform: translateY(-6px); box-shadow: 0 20px 44px rgba(0,0,0,0.45); }
-    .card-overlay { padding: 56px 18px 16px; background: linear-gradient(to top, rgba(20,19,19,0.88) 0%, rgba(20,19,19,0.35) 55%, transparent 100%); }
+    .card-overlay { padding: 56px 18px 16px; background: linear-gradient(to top, rgba(1,6,28,0.88) 0%, rgba(1,6,28,0.35) 55%, transparent 100%); }
     .card-title { font-family: var(--font-serif); font-size: 19px; font-weight: 400; letter-spacing: 0.01em; }
     .card-sub { font-size: 9.5px; letter-spacing: 0.16em; opacity: 0.8; margin-top: 3px; }
     .card-zoom { background: var(--accent); color: var(--accent-ink); box-shadow: 0 4px 14px rgba(0,0,0,0.4); }
@@ -919,16 +919,32 @@
     @media (hover: hover) { .btn-see-both:hover { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); } }
     .cob-hint { color: var(--text-soft); }
   
-    /* ══════════════ Beyond Residence ══════════════ */
+    /* ══════════════ DUO Stay Residence ══════════════ */
+    :root {
+      --glow: linear-gradient(90deg, #D6249F 0%, #EF3E2F 55%, #F5B40A 100%);
+      --fill: linear-gradient(90deg, #C81E92 0%, #E5382B 60%, #E8690F 100%);
+    }
     #g-header, #g-filters { background: transparent; -webkit-backdrop-filter: none; backdrop-filter: none; }
     #g-filters { box-shadow: none; }
-    #g-logo { height: 30px; }
+    #g-logo { height: 58px; }
     #g-count { padding-left: 14px; border-left: 1px solid var(--border-strong); }
+    .f-btn::after { background: var(--glow); border-radius: 0; box-shadow: 0 0 10px rgba(239,62,47,0.75); }
+    /* botões retos, no padrão dos botões fechar/voltar/próximo */
+    .sf-btn { border-radius: 3px; background: #001A50; border: 1px solid rgba(255,255,255,0.18); }
+    @media (hover: hover) { .sf-btn:hover { background: #fff; color: #001A50; border-color: #fff; } }
+    .sf-btn:active, .sf-btn.active { background: var(--fill); color: #fff; border-color: transparent; }
+    @media (hover: hover) { .sf-btn.active:hover { background: var(--fill); color: #fff; } }
+    .g-card, .g-card.is-plant, .g-card.cob-card { border-radius: 4px; }
+    .g-card::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: var(--glow); transform: scaleX(0); transform-origin: left; transition: transform 0.4s var(--ease); z-index: 3; }
+    .g-card.loaded:hover::after { transform: scaleX(1); }
+    .card-zoom { border-radius: 3px; background: #fff; color: #001A50; }
+    .lb-zoom-btn, #lb-notice { border-radius: 3px; }
+    #g-scroll::-webkit-scrollbar-thumb, #lb-dual::-webkit-scrollbar-thumb { border-radius: 3px; }
     #g-scroll::-webkit-scrollbar-thumb:hover { background-color: #FFFFFF; }
-    #lightbox { background: rgba(76,74,73,0.98); }
+    #lightbox { background: rgba(0,16,52,0.98) url(assets/bg.png) center/cover no-repeat; }
     /* plantas têm fundo claro no próprio arquivo */
     .g-card.is-plant { background: #fff; }
-    @media (max-width: 700px) { #g-logo { height: 22px; } }
+    @media (max-width: 700px) { #g-logo { height: 42px; } }
     @media (max-width: 420px) { #g-count { display: none; } }
   </style>
 </head>
@@ -938,7 +954,7 @@
 
   <!-- Header -->
   <header id="g-header">
-    <div id="g-brand"><img id="g-logo" src="assets/logo.png" alt="Beyond Residence"><span id="g-count"></span></div>
+    <div id="g-brand"><img id="g-logo" src="assets/logo.png" alt="DUO Stay Residence"><span id="g-count"></span></div>
     <button id="btn-close" title="Fechar galeria" aria-label="Fechar"></button>
   </header>
 
@@ -1004,17 +1020,23 @@
 // generate_thumbs.ps1 e acrescente uma linha add(...) / plant(...) abaixo.
 // ================================================================
 const GALLERY_CONFIG = {
-  projectName: 'Beyond Residence',
+  projectName: 'DUO Stay Residence',
   projectSub:  '',
 
   categories: [
-    { id: 'chegada', label: 'Fachada e Chegada' },
+    {
+      id: 'fachadas', label: 'Fachadas',
+      subs: [
+        { id: 'fa-fachadas', label: 'Fachadas' },
+        { id: 'fa-aereas',   label: 'Vistas Aéreas' },
+      ]
+    },
     {
       id: 'lazer', label: 'Lazer',
       subs: [
-        { id: 'lz-piscinas',    label: 'Piscinas e Spa' },
-        { id: 'lz-convivencia', label: 'Convivência' },
+        { id: 'lz-piscinas',    label: 'Piscinas' },
         { id: 'lz-esportes',    label: 'Esportes' },
+        { id: 'lz-convivencia', label: 'Convivência' },
       ]
     },
     {
@@ -1025,16 +1047,19 @@ const GALLERY_CONFIG = {
         { id: 'ac-servicos',  label: 'Serviços' },
       ]
     },
-    { id: 'rooftop', label: 'Rooftop' },
+    {
+      id: 'bem-estar', label: 'Bem-estar',
+      subs: [
+        { id: 'be-fitness', label: 'Fitness' },
+        { id: 'be-spa',     label: 'Spa e Sauna' },
+      ]
+    },
+    { id: 'apartamento', label: 'Apartamento Decorado' },
     {
       id: 'plantas', label: 'Plantas',
       subs: [
         { id: 'pl-implantacao', label: 'Implantação' },
-        { id: 'pl-pavimentos',  label: 'Pavimentos' },
-        { id: 'pl-43',          label: '43 m²' },
-        { id: 'pl-56',          label: '56 m²' },
-        { id: 'pl-75',          label: '75 m²' },
-        { id: 'pl-79',          label: '79 m²' },
+        { id: 'pl-tipos',       label: 'Plantas Tipo' },
         { id: 'pl-decorados',   label: 'Decorados' },
       ]
     },
@@ -1044,108 +1069,85 @@ const GALLERY_CONFIG = {
 };
 
 // ── Itens ────────────────────────────────────────────────────────
-// Caminhos relativos a assets/. Miniatura (grade) em assets/thumbs/ e versão
-// do lightbox em assets/large/ — ambas geradas por generate_thumbs.ps1.
-// Nomes de arquivo: minúsculas, sem acento, separados por hífen.
-// Títulos seguem a nomenclatura do book (book do Beyond Residence).
+// Caminhos relativos às pastas padrão de assets/thumbs/ (grade) e assets/large/
+// (lightbox), ambas geradas por generate_thumbs.ps1 a partir dos originais.
 let _id = 0;
 const add = (category, subCategory, title, path, extra) => {
   GALLERY_CONFIG.items.push(Object.assign(
-    { id: ++_id, type: 'image', category, subCategory, title, src: 'assets/' + path, thumb: 'assets/thumbs/' + path },
+    { id: ++_id, type: 'image', category, subCategory, title, src: 'assets/large/' + path, large: 'assets/large/' + path, thumb: 'assets/thumbs/' + path },
     extra
   ));
 };
-const plant = (subCategory, title, path, subtitle) =>
-  add('plantas', subCategory, title, path, { isPlant: true, subtitle });
-const render = (subCategory, title, path, subtitle) =>
-  add('plantas', subCategory, title, path, { subtitle });
+const plant = (subCategory, title, path) =>
+  add('plantas', subCategory, title, path, { isPlant: true });
 
-// ═══ FACHADA E CHEGADA ═══
-add('chegada', null, 'Portaria', 'FACHADA E VOO/JDI_ST_R04_02_Portaria_B (3).jpg');
-add('chegada', null, 'Fachada', 'FACHADA E VOO/JDI_ST1_R04_01_Fachada_A (4).jpg');
-add('chegada', null, 'Fachada – Vista 2', 'FACHADA E VOO/JDI_ST1_R04_46_Fachada_C (1).jpg');
-add('chegada', null, 'Voo sobre o Rooftop', 'FACHADA E VOO/JDI_ST_R05_51_Voo_Rooftop.jpg');
-add('chegada', null, 'Lobby', 'INTERNAS/JDI_ST1_R03_03_Lobby (2).jpg');
+// ═══ FACHADAS ═══
+add('fachadas', 'fa-fachadas', 'Fachada', 'FACHADA E VOO/MACK32_ST_R02_01_Fachada_A.jpg');
+add('fachadas', 'fa-fachadas', 'Fachada – Vista 2', 'FACHADA E VOO/MACK32_ST_R01_02_Fachada_B.jpg');
+add('fachadas', 'fa-fachadas', 'Portaria', 'FACHADA E VOO/MACK32_ST_R02_03_Portaria.jpg');
+add('fachadas', 'fa-aereas', 'Voo sobre o Átrio', 'EXTERNAS/MACK32_ST_R01_04_Voo_Atrio.jpg');
+add('fachadas', 'fa-aereas', 'Masterplan', 'MASTERPLAN/MACK32_ST_16_Masterplan (1)- SUBSTITUIR.jpg');
 
-// ═══ LAZER / lz-piscinas ═══
-add('lazer', 'lz-piscinas', 'Piscina Adulto', 'EXTERNAS/JDI_ST1_R03_12_Piscina_Adulto_B_v1 (1).jpg');
-add('lazer', 'lz-piscinas', 'Piscina Coberta', 'INTERNAS/JDI_ST1_R04_24_Piscina_Adulto_Coberta_1 (2).jpg');
-add('lazer', 'lz-piscinas', 'Piscina Coberta – Vista 2', 'INTERNAS/JDI_ST1_R04_25_Piscina_Adulto_Coberta_2 (1).jpg');
-add('lazer', 'lz-piscinas', 'Piscina Coberta – Vista 3', 'INTERNAS/JDI_ST1_R04_26_Piscina_Adulto_Coberta_3 (1).jpg');
-add('lazer', 'lz-piscinas', 'Sauna e Piscina', 'EXTERNAS/JDI_ST1_R03_06_Sauna_Piscina (2).jpg');
-add('lazer', 'lz-piscinas', 'Piscina Infantil', 'EXTERNAS/JDI_ST_R03_13_Piscina_Infantil (1).jpg');
-add('lazer', 'lz-piscinas', 'Parque das Águas', 'EXTERNAS/JDI_ST_R03_48_Piso_Molhado (3).jpg');
-add('lazer', 'lz-piscinas', 'Piscina Pet', 'EXTERNAS/JDI_ST_R03_08_Piscina_Pet (1).jpg');
+// ═══ LAZER ═══
+add('lazer', 'lz-piscinas', 'Piscina Adulto', 'EXTERNAS/MACK32_ST_R04_12_Piscina_Adulto.jpg');
+add('lazer', 'lz-piscinas', 'Piscina Adulto – Vista 2', 'EXTERNAS/MACK32_ST_48_R02_Piscina_Adulto_B .jpg');
+add('lazer', 'lz-piscinas', 'Piscina Rooftop', 'EXTERNAS/MACK32_ST1_R03_19_Piscina_Rooftop (1).jpg');
+add('lazer', 'lz-piscinas', 'Piscina Rooftop – Vista 2', 'EXTERNAS/MACK32_ST_R01_49_Piscina_Rooftop_B (1).jpg');
+add('lazer', 'lz-piscinas', 'Piscina Rooftop – Vista 3', 'EXTERNAS/MACK32_ST2_R01_50_Piscina_Rooftop_C (1).jpg');
+add('lazer', 'lz-piscinas', 'Piscina Coberta', 'INTERNAS/MACK32_ST2_R02_13_Piscina_Coberta (2).jpg');
+add('lazer', 'lz-esportes', 'Beach Tennis', 'EXTERNAS/MACK32_ST_R01_09_Beach_Tennis (3).jpg');
+add('lazer', 'lz-esportes', 'Quadra de Pickleball', 'EXTERNAS/MACK32_ST_R02_10_Quadra_PickBell. (2).jpg');
+add('lazer', 'lz-convivencia', 'Fire Place', 'EXTERNAS/MACK32_ST_R01_11_Fire_Place.jpg');
+add('lazer', 'lz-convivencia', 'Space Family', 'EXTERNAS/MACK32_ST_R01_15_Space_Family (1).jpg');
+add('lazer', 'lz-convivencia', 'Playground', 'EXTERNAS/MACK32_ST2_R03_07_Playground (1).jpg');
+add('lazer', 'lz-convivencia', 'Churrasqueira', 'EXTERNAS/MACK32_ST2_R04_05_Churrasqueira (1).jpg');
+add('lazer', 'lz-convivencia', 'Pet Place', 'EXTERNAS/MACK32_ST2_R01_14_Pet_Place.jpg');
 
-// ═══ LAZER / lz-convivencia ═══
-add('lazer', 'lz-convivencia', 'Praça', 'EXTERNAS/JDI_ST1_R02_09_Praca (1).jpg');
-add('lazer', 'lz-convivencia', 'Churrasqueira', 'EXTERNAS/JDI_ST_R04_19_Churrasqueira (2).jpg');
-add('lazer', 'lz-convivencia', 'Apoio Churrasqueira', 'EXTERNAS/JDI_ST_R04_18_Apoio_Churrasqueira (2).jpg');
-add('lazer', 'lz-convivencia', 'Playground', 'EXTERNAS/JDI_ST_R03_17_Playground (2).jpg');
-add('lazer', 'lz-convivencia', 'Brinquedoteca', 'INTERNAS/JDI_ST_R02_28_Brinquedoteca (4).jpg');
-add('lazer', 'lz-convivencia', 'Espaço Jovens', 'INTERNAS/JDI_ST_R02_29_Espaco_Jovens (3).jpg');
-add('lazer', 'lz-convivencia', 'Espaço Mulher', 'INTERNAS/JDI_ST_R02_27_Espaco_Mulher (4).jpg');
+// ═══ ÁREAS COMUNS ═══
+add('areas-comuns', 'ac-social', 'Lobby', 'INTERNAS/MACK32_ST1_R04_21_Lobby (1).jpg');
+add('areas-comuns', 'ac-social', 'Hall Social', 'INTERNAS/MACK32_ST1_R02_41_Hall_Social_B (1).jpg');
+add('areas-comuns', 'ac-social', 'Salão de Festas', 'INTERNAS/MACK32_ST1_R03_24_Salao_Festas_01 (2).jpg');
+add('areas-comuns', 'ac-social', 'Salão de Festas – Vista 2', 'INTERNAS/MACK32_ST1_R01_43_Salao_Festas_B.jpg');
+add('areas-comuns', 'ac-social', 'Restaurante', 'INTERNAS/MACK32_ST_R01_22_Restaurante.jpg');
+add('areas-comuns', 'ac-social', 'Sports Bar', 'EXTERNAS/MACK32_ST_R03_18_Sports_Bar.jpg');
+add('areas-comuns', 'ac-social', 'Cinema', 'EXTERNAS/MACK32_ST_R02_20_Cinema (1).jpg');
+add('areas-comuns', 'ac-social', 'Podcast', 'INTERNAS/MACK32_ST_R02_25_Podcast (1).jpg');
+add('areas-comuns', 'ac-social', 'VIP Space', 'EXTERNAS/MACK32_ST2_R03_06_Vip_Space (1).jpg');
+add('areas-comuns', 'ac-coworking', 'Coworking Multiuso', 'INTERNAS/MACK32_ST1_R03_29_Coworking_Multiuso.jpg');
+add('areas-comuns', 'ac-coworking', 'Sala de Reunião', 'INTERNAS/MACK32_ST1_R04_28_Coworking_Sala_Reuniao.jpg');
+add('areas-comuns', 'ac-servicos', 'Mini Market', 'INTERNAS/MACK32_ST_R01_47_Mini_Market.jpg');
+add('areas-comuns', 'ac-servicos', 'Delivery', 'INTERNAS/MACK32_ST1_R02_23_Delivery (2).jpg');
+add('areas-comuns', 'ac-servicos', 'Lavanderia', 'INTERNAS/MACK32_ST1_R02_27_Lavanderia (4).jpg');
+add('areas-comuns', 'ac-servicos', 'Bicicletário', 'INTERNAS/MACK32_ST1_R01_32_Bicicletario (1).jpg');
+add('areas-comuns', 'ac-servicos', 'Car Wash', 'INTERNAS/MACK32_ST1_R01_39_Car_Wash  (1).jpg');
+add('areas-comuns', 'ac-servicos', 'Droneport', 'EXTERNAS/MACK32_ST2_R01_40_Patio_Drone (1) (7).jpg');
 
-// ═══ LAZER / lz-esportes ═══
-add('lazer', 'lz-esportes', 'Beach Tennis', 'EXTERNAS/JDI_ST_R03_07_Beach_Tennis (2).jpg');
-add('lazer', 'lz-esportes', 'Quadra Poliesportiva', 'EXTERNAS/JDI_ST_R03_16_Quadra_Poliesportiva (2).jpg');
+// ═══ BEM-ESTAR ═══
+add('bem-estar', 'be-fitness', 'Academia', 'INTERNAS/MACK32_ST1_R04_30_Academia (1).jpg');
+add('bem-estar', 'be-fitness', 'Academia – Vista 2', 'INTERNAS/MACK32_ST1_R01_44_Academia_B.jpg');
+add('bem-estar', 'be-fitness', 'Yoga', 'EXTERNAS/MACK32_ST_R01_17_Yoga.jpg');
+add('bem-estar', 'be-spa', 'Wellness', 'EXTERNAS/MAC32_ST2_R01_52_Welness.jpg');
+add('bem-estar', 'be-spa', 'Ofurô', 'EXTERNAS/MACK32_ST2_R01_08_Ofuro (1).jpg');
+add('bem-estar', 'be-spa', 'Sauna', 'INTERNAS/MACK32_ST2_R01_51_Sauna (1).jpg');
 
-// ═══ ÁREAS COMUNS / ac-social ═══
-add('areas-comuns', 'ac-social', 'Salão de Festas', 'INTERNAS/JDI_ST1_R03_30_Salao_Festas (2).jpg');
-add('areas-comuns', 'ac-social', 'Apoio Festas', 'EXTERNAS/JDI_ST_R01_47_Apoio_Festas (3).jpg');
-add('areas-comuns', 'ac-social', 'Sports Bar', 'INTERNAS/JDI_ST_R03_32_Sports_Bar (3).jpg');
+// ═══ APARTAMENTO DECORADO ═══
+add('apartamento', null, 'Living 31,40 m² – Decorado', 'LIVING/MACK32_ST3_R02_35_Living_Final_07_31,40m_Decorado (1).jpg');
+add('apartamento', null, 'Living 31,40 m²', 'LIVING/MACK32_ST3_R02_38_Living_Final_06_31_40.jpg');
+add('apartamento', null, 'Living 32,36 m²', 'LIVING/MACK32_ST_R02_33_Living_Final_01_32_36m (1).jpg');
+add('apartamento', null, 'Living 33,40 m²', 'LIVING/MACK32_ST3_R02_37_Living_Final_04_33,40m.jpg');
+add('apartamento', null, 'Living 35,06 m²', 'LIVING/MACK32_ST3_R02_34_Living_Final_02_35,06m_00.jpg');
+add('apartamento', null, 'Living 39,50 m²', 'LIVING/MACK32_ST3_R02_36_Living_Final_03_39,50M.jpg');
 
-// ═══ ÁREAS COMUNS / ac-coworking ═══
-add('areas-comuns', 'ac-coworking', 'Coworking', 'INTERNAS/JDI_ST_R04_34_Coworking (2).jpg');
-add('areas-comuns', 'ac-coworking', 'Coworking Bar', 'INTERNAS/JDI_ST1_R02_33_Coworking_Bar (2).jpg');
-
-// ═══ ÁREAS COMUNS / ac-servicos ═══
-add('areas-comuns', 'ac-servicos', 'Mini Market', 'INTERNAS/JDI_ST_R02_35_Minimarket (3).jpg');
-add('areas-comuns', 'ac-servicos', 'Espaço Delivery', 'INTERNAS/JDI_ST_R05_43_Delivery (2).jpg');
-add('areas-comuns', 'ac-servicos', 'Bicicletário', 'INTERNAS/JDI_ST_R01_54_Bicicletario (1).jpg');
-
-// ═══ ROOFTOP (32º andar) ═══
-add('rooftop', null, 'Private Experience – Rooftop', 'EXTERNAS/JDI_ST1_R05_11_Churrasqueira_Rooftop.jpg');
-add('rooftop', null, 'Spa – Rooftop', 'EXTERNAS/JDI_ST1_R03_14_Spa_Rooftop_OP_A.jpg');
-add('rooftop', null, 'Espaço Gourmet – Rooftop', 'INTERNAS/JDI_ST_R03_21_Espaco_Gourmet (1).jpg');
-add('rooftop', null, 'Academia – Rooftop', 'INTERNAS/JDI_ST_R03_22_Academia_1 (2).jpg');
-add('rooftop', null, 'Academia – Rooftop (Vista 2)', 'INTERNAS/JDI_ST_R03_45_Academia_2 (2).jpg');
-add('rooftop', null, 'Espaço Lutas – Rooftop', 'INTERNAS/JDI_ST_R03_44_Espaco_Lutas_A (3).jpg');
-add('rooftop', null, 'Sky Fitness – Rooftop', 'EXTERNAS/JDI_ST1_R02_23_Crossfit (1).jpg');
-
-// ═══ PLANTAS / pl-implantacao ═══
-plant('pl-implantacao', 'Implantação – Térreo', 'PLANTAS/JDI_FP1_R02_14_Impl_Atrio (1).jpg');
-plant('pl-implantacao', 'Implantação – Pavimento Tipo', 'PLANTAS/JDI_FP1_R01_16_Impl_Calunga.jpg');
-plant('pl-implantacao', 'Implantação – Rooftop', 'PLANTAS/JDI_FP1_R03_15_Impl_Rooftop_Lazer.jpg', '32º andar');
-plant('pl-implantacao', 'Masterplan', 'MASTERPLAN/MACK32_ST_16_Masterplan.jpg', 'Foto aérea da região');
-
-// ═══ PLANTAS / pl-pavimentos ═══
-plant('pl-pavimentos', 'Pavimento Tipo', 'PLANTAS/JDI_FP_R01_16_Impl_Calunga.jpg', 'Blocos A e B · 1º ao 31º pavimento');
-
-// ═══ PLANTAS / pl-43 ═══
-plant('pl-43', 'Finais 01 e 02 – 43,07 m²', 'PLANTAS/JDI_FP1_R03_01_Planta_Tipo_Final_02_A.jpg', 'Blocos A e B');
-
-// ═══ PLANTAS / pl-56 ═══
-plant('pl-56', 'Finais 05 e 06 – 56,46 m²', 'PLANTAS/JDI_FP1_R03_05_Planta_Final_05.jpg', 'Blocos A e B');
-plant('pl-56', 'Finais 05 e 06 Sala Ampliada – 56,46 m²', 'PLANTAS/JDI_FP1_R03_06_Planta_Final_05_Ampliada.jpg', 'Blocos A e B');
-render('pl-56', 'Living – Final 05 Ampliado', 'LIVING/JDI_ST1_R02_50_Living_Final_05_Ampliado (1).jpg', '56 m²');
-
-// ═══ PLANTAS / pl-75 ═══
-plant('pl-75', 'Finais 03 e 04 Bloco B Sala Ampliada – 75,20 m²', 'PLANTAS/JDI_FP_R05_04_Planta_Final_04B_Ampliada.jpg', 'Bloco B');
-render('pl-75', 'Living – Final 04 Ampliado', 'LIVING/JDI_ST1_R03_49_Living_Final_04_Ampliado (2).jpg', '75 m²');
-
-// ═══ PLANTAS / pl-79 ═══
-plant('pl-79', 'Finais 03 e 04 Bloco A – 79,22 m²', 'PLANTAS/JDI_FP1_R02_18_Planta_Tipo_Final_04A.jpg', 'Bloco A');
-plant('pl-79', 'Finais 03 e 04 Bloco A Sala Ampliada – 79,22 m²', 'PLANTAS/JDI_FP1_R02_17_Planta_Final_04A_Ampliada.jpg', 'Bloco A');
-render('pl-79', 'Living – Final 04A', 'LIVING/JDI_ST_55_R02_Living_Final_4A.jpg', '79 m²');
-
-// ═══ PLANTAS / pl-decorados ═══
-plant('pl-decorados', 'Decorado Finais 01 e 02 – 43,07 m²', 'PLANTAS/JDI_FP_R03_07_Planta_Final_02_Decorada.jpg');
-render('pl-decorados', 'Living – Final 02 Decorado', 'LIVING/JDI_ST_R03_39_Living_Final_02_Decorado (2).jpg', '43 m²');
-plant('pl-decorados', 'Decorado Finais 05 e 06 – 56,46 m²', 'PLANTAS/JDI_FP_R03_09_Planta_Final_05_Decorada.jpg');
-render('pl-decorados', 'Living – Final 05 Decorado', 'LIVING/JDI_ST_41_Living_Final_05_Decorada (1).jpg', '56 m²');
-plant('pl-decorados', 'Decorado Finais 03 e 04 Bloco B – 75,20 m²', 'PLANTAS/JDI_FP_R05_08_Planta_Final_04_Decorada.jpg');
-render('pl-decorados', 'Living – Final 04 Decorado', 'LIVING/JDI_ST_R04_40_Living_Final_04_Decorado (1).jpg', '75 m²');
+// ═══ PLANTAS ═══
+plant('pl-implantacao', 'Implantação – Lazer', 'PLANTAS/MACK32_FP_R03_08_Implantacao_Lazer_POS.jpg');
+plant('pl-implantacao', 'Implantação – Rooftop', 'PLANTAS/MACK32_FP_R01_10_Rooftop_PÓS (1) (1).jpg');
+plant('pl-implantacao', 'Planta Calunga', 'PLANTAS/MACK32_FP_COLOR_07_Planta_Calunga_POS.jpg');
+plant('pl-tipos', 'Planta 31,40 m² – Finais 06, 07 e 08', 'PLANTAS/MACK32_FP1_R02_06_Final_06_31,40m_POS.jpg');
+plant('pl-tipos', 'Planta 32,36 m² – Final 01', 'PLANTAS/MACK32_FP1_R02_01_Final_01_32,36m_POS.jpg');
+plant('pl-tipos', 'Planta 33,40 m² – Final 04', 'PLANTAS/MACK32_FP1_R01_05_Final_04_33,40m_POS.jpg');
+plant('pl-tipos', 'Planta 35,06 m² – Final 02', 'PLANTAS/MACK32_FP_R01_02_Final_02_35,06m_2_POS.jpg');
+plant('pl-tipos', 'Planta 39,50 m² – Finais 03 e 05', 'PLANTAS/MACK32_FP1_R01_04_Final_03_39,50m_POS.jpg');
+plant('pl-decorados', 'Decorado 31,40 m² – Finais 06, 07 e 08', 'PLANTAS/MACK32_FP_R01_03_Final_07_31,40m_Decorado_PÓS (2).jpg');
 
 // Versão otimizada p/ o lightbox (assets/large/*.jpg, ~2560px) — os originais pesam 10–30 MB
 GALLERY_CONFIG.items.forEach(it => {

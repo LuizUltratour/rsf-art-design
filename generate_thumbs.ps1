@@ -29,12 +29,25 @@ $jpgEnc = [System.Drawing.Imaging.ImageCodecInfo]::GetImageEncoders() | Where-Ob
 $imgs = Get-ChildItem -LiteralPath $assets -Recurse -File |
         Where-Object { $_.Extension -match '(?i)\.(jpe?g|png)$' -and
                        $_.FullName -notmatch '[\\/](thumbs|large|videos|360|lib)[\\/]' -and
-                       $_.Name -notmatch '^(bg|close|logo|voltar|proximo)' }
+                       $_.Name -notmatch '^(bg|close|logo|voltar|proximo)' -and
+                       $_.FullName -notmatch '[\\/]ANTERIORES[\\/]' }
+
+# Pastas de origem -> pastas padrao em thumbs\ e large\ (curingas evitam acentos no script)
+function Get-WebPath($rel) {
+  $name = Split-Path $rel -Leaf
+  if ($rel -like 'FACHADA E PORTARIA\*') { return "FACHADA E VOO\$name" }
+  if ($rel -like 'IMPLANTA*') { return "PLANTAS\$name" }
+  if ($rel -like 'PLANTAS E LIVINGS\*') {
+    if ($name -like '*_Living_*') { return "LIVING\$name" }
+    return "PLANTAS\$name"
+  }
+  return $rel
+}
 
 $made = 0; $skip = 0
 foreach ($f in $imgs) {
   $rel = $f.FullName.Substring($assets.Length).TrimStart('\')
-  $relJpg = [System.IO.Path]::ChangeExtension($rel, '.jpg')
+  $relJpg = [System.IO.Path]::ChangeExtension((Get-WebPath $rel), '.jpg')
   foreach ($t in $targets) {
     $dest = Join-Path $t.Root $relJpg
     $destDir = Split-Path $dest -Parent
