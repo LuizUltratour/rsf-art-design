@@ -1,11 +1,11 @@
-# Galeria — DUO Stay Residence
+# Galeria — Eternity Residence
 
 Galeria de imagens, plantas, vídeo, diferenciais e andamento de obra para injeção no 3DVista, hospedada no AWS S3.
 
-- **Repositório:** https://github.com/LuizUltratour/rsf-duo
-- **S3:** `s3://skylineip/Tour Virtual/rsf/galeria-duo/`
-- **Base pública:** `https://skylineip.s3.sa-east-1.amazonaws.com/Tour+Virtual/rsf/galeria-duo/`
-- **Tema:** azul-marinho com gradiente neon, fundo `assets/bg.png`, botões `assets/{close,voltar,proximo}-{normal,pressed}.png`
+- **Repositório:** https://github.com/LuizUltratour/rsf-eternity
+- **S3:** `s3://skylineip/Tour Virtual/rsf/galeria-eternity/`
+- **Base pública:** `https://skylineip.s3.sa-east-1.amazonaws.com/Tour+Virtual/rsf/galeria-eternity/`
+- **Tema:** terracota (`#BC6C49`), fundo `assets/bg.png`, logo `assets/logo.png`, botões `assets/{close,voltar,proximo}-{normal,hover}.png`
 
 ## Estrutura
 
@@ -13,27 +13,31 @@ Galeria de imagens, plantas, vídeo, diferenciais e andamento de obra para inje�
 index.html            galeria de imagens e plantas (?mode=imagens | plantas)
 video-gallery.html    vídeo (assets/VIDEO/videoplayback.mp4)
 galeria-360.html      360° (aguarda panoramas)
-diferenciais.html     conceito, localização, lazer, plantas e informações legais (do book)
-obras.html            andamento da obra (preencher DATA e GERADO_EM a cada medição)
+diferenciais.html     lazer, serviços e metragens
+obras.html            andamento da obra (atualizar DATA e GERADO_EM a cada medição)
 inject.js             loader para o 3DVista
 assets/
-  EXTERNAS/  INTERNAS/  FACHADA E PORTARIA/  IMPLANTAÇÃO/  MASTERPLAN/  PLANTAS E LIVINGS/  VIDEO/   originais
+  EXTERNAS/  INTERNAS/  LIVINGS/  MASTERPLAN/  PLANTAS/  VIDEO/  obras/   originais (A4/ = versões menores)
   thumbs/   gerado (900 px)   — grade
   large/    gerado (2560 px)  — lightbox
 ```
 
 O S3 diferencia maiúsculas e minúsculas: os caminhos no código precisam ser idênticos aos nomes das pastas e arquivos. Imagens e vídeo não vão para o Git (só `assets/logo.png`); ficam no S3.
 
+## Plantas
+
+Submenus: Implantação · 88 m² · 93 m² · 108 m² · 122 m² · Decorados. Em cada metragem: planta humanizada, perspectiva (living) e planta ampliada.
+
 ## Adicionar imagem
 
-1. Coloque o original em `assets/` (EXTERNAS, INTERNAS, FACHADA E PORTARIA, IMPLANTAÇÃO, MASTERPLAN ou PLANTAS E LIVINGS).
-2. Rode `./generate_thumbs.ps1`. Ele grava em `thumbs/` e `large/` nas pastas padrão (FACHADA E VOO, EXTERNAS, INTERNAS, LIVING, MASTERPLAN, PLANTAS). Subpastas `ANTERIORES` são ignoradas.
-3. Acrescente uma linha em `index.html` usando o caminho padrão:
+1. Coloque o original em `assets/` (EXTERNAS, INTERNAS, LIVINGS, MASTERPLAN ou PLANTAS).
+2. Rode `./generate_thumbs.ps1`. Ele grava em `thumbs/` e `large/` (LIVINGS vira LIVING; PLANTAS/IMPLANTAÇÕES e TIPOS_DECORADOS viram PLANTAS). Pastas `A4` são ignoradas, exceto `Decorado_01_A4`.
+3. Acrescente uma linha em `index.html`:
 
 ```js
 add('lazer', 'lz-piscinas', 'Título', 'EXTERNAS/arquivo.jpg');
-plant('pl-31', 'Título', 'PLANTAS/arquivo.jpg');       // planta humanizada
-render('pl-31', 'Título', 'LIVING/arquivo.jpg', '31 m²'); // perspectiva, no mesmo submenu
+plant('pl-88', 'Título', 'PLANTAS/arquivo.jpg');       // planta humanizada
+render('pl-88', 'Título', 'LIVING/arquivo.jpg', '88 m²'); // perspectiva, no mesmo submenu
 ```
 
 4. Rode `./deploy.ps1` (`-QuickHtml` atualiza só `index.html` e `inject.js`). O deploy não apaga arquivos já publicados.
@@ -43,7 +47,7 @@ render('pl-31', 'Título', 'LIVING/arquivo.jpg', '31 m²'); // perspectiva, no m
 ```js
 (function(){
   var s = document.createElement('script');
-  s.src = 'https://skylineip.s3.sa-east-1.amazonaws.com/Tour+Virtual/rsf/galeria-duo/inject.js?v=' + Date.now();
+  s.src = 'https://skylineip.s3.sa-east-1.amazonaws.com/Tour+Virtual/rsf/galeria-eternity/inject.js?v=' + Date.now();
   document.head.appendChild(s);
 })();
 ```
@@ -53,6 +57,4 @@ Chamadas: `GaleriaImagens(1)`, `GaleriaPlantas(1)`, `AbrirGaleriaVideos(1)`, `Ab
 ## Pendências
 
 - Panoramas 360° (`assets/360/web/` e `assets/thumbs/360/`).
-- Andamento da obra: sem medições do DUO (`obras.html` mostra aviso).
-- Diferenciais: faltam localização, conceito e informações legais (incorporadora, registro, site).
-- Masterplan: o original tem "SUBSTITUIR" no nome.
+- Andamento da obra: dados até 09/2026.
