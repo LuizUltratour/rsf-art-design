@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>Galeria 360° — Square Design Residence</title>
+  <title>Galeria 360° — Art Design Residence</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
@@ -39,7 +39,7 @@
       background: url(assets/close-normal.png) center/100% 100% no-repeat;
     }
     #btn-close:active { background-image: url(assets/close-pressed.png); }
-    @media (hover: hover) { #btn-close:hover { background-image: url(assets/close-pressed.png); } }
+    @media (hover: hover) { #btn-close:hover { background-image: url(assets/close-hover.png); } }
 
     /* ── lista de miniaturas (lateral esquerda, com scroll) ── */
     #strip-wrap { position: fixed; left: 14px; top: 84px; bottom: 16px; z-index: 20; width: 158px; display: flex; align-items: flex-start; pointer-events: none; --left: 14px; transition: transform 0.35s ease; }
@@ -129,7 +129,7 @@
       .th span { font-size: 9px; }
       #editor { width: calc(100vw - 150px); max-height: 45vh; top: auto; bottom: 8px; left: 130px; right: 8px; }
     }
-    body { background: var(--bg) url(assets/bg.png) center/cover no-repeat; }
+    body { background: var(--bg); }
   </style>
 </head>
 <body>
@@ -174,7 +174,7 @@
 // (originais .png ficam só no S3). Miniaturas em assets/thumbs/360/.
 // ================================================================
 const SCENES = [
-  // Panoramas do Square ainda não entregues. Formato:
+  // Panoramas do Art Design ainda não entregues. Formato:
   // { id:'s01', title:'Acesso Principal', file:'scene-01' },   // → assets/360/web/scene-01.jpg e assets/thumbs/360/scene-01.jpg
 ];
 
@@ -190,7 +190,7 @@ const LINKS = {
 const $ = id => document.getElementById(id);
 const params = new URLSearchParams(location.search);
 const EDIT = params.get('edit') === '1';
-const LS_KEY = 'g360-links-square';
+const LS_KEY = 'g360-links-art-design';
 const byId = Object.fromEntries(SCENES.map(s => [s.id, s]));
 const enc = f => 'assets/360/web/' + encodeURIComponent(f) + '.jpg';
 const encT = f => 'assets/thumbs/360/' + encodeURIComponent(f) + '.jpg';

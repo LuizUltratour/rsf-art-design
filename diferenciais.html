@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Diferenciais — Square Design Residence</title>
+  <title>Diferenciais — Art Design Residence</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
@@ -11,14 +11,14 @@
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
     :root {
-      /* Square Design — grafite */
-      --bg: #161819;
-      --surface: #1F2224;
-      --accent: #FFFFFF;
-      --accent-light: #D4D8DB;
-      --text: #FFFFFF;
-      --text-soft: rgba(255,255,255,0.68);
-      --line: rgba(255,255,255,0.45);
+      /* Art Design Residence — branco + tinta */
+      --bg: #FFFFFF;
+      --surface: #F5F5F4;
+      --accent: #0E0E0E;
+      --accent-light: #4A4A4A;
+      --text: #0E0E0E;
+      --text-soft: rgba(14,14,14,0.62);
+      --line: rgba(14,14,14,0.18);
       --font-serif: 'Cormorant Garamond', Georgia, serif;
       --font-sans: 'Inter', system-ui, sans-serif;
       --ease: cubic-bezier(0.4, 0, 0.2, 1);
@@ -52,9 +52,9 @@
     #hero {
       position: relative; max-width: none; padding: 0;
       min-height: 100vh; display: flex; align-items: center; justify-content: center; text-align: center;
-      background: #000 center/cover no-repeat url('assets/large/EXTERNAS/Portaria.jpg');
+      background: #000 center/cover no-repeat url('assets/large/imagens/JDI10_ST1_R05_02_Portaria.jpg');
     }
-    #hero::before { content: ''; position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(22,24,25,0.78) 0%, rgba(22,24,25,0.62) 45%, rgba(22,24,25,0.97) 100%); }
+    #hero::before { content: ''; position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(255,255,255,0.86) 0%, rgba(255,255,255,0.72) 45%, rgba(255,255,255,0.98) 100%); }
     .hero-in { position: relative; padding: 24px; }
     .hero-in img { display: block; width: min(640px, 80vw); height: auto; margin: 0 auto clamp(18px, 3vw, 36px); }
     .hero-sub { font-family: var(--font-serif); font-size: clamp(14px, 1.6vw, 20px); letter-spacing: 0.5em; text-transform: uppercase; color: var(--text); margin-bottom: clamp(30px, 5vw, 60px); padding-left: 0.5em; }
@@ -108,7 +108,8 @@
       border: none !important; border-radius: 0 !important; width: 45px !important; height: 45px !important; padding: 0; cursor: pointer;
       color: transparent; background: url(assets/close-normal.png) center/100% 100% no-repeat;
     }
-    #btn-close:active, #btn-close:hover { background-image: url(assets/close-pressed.png); }
+    #btn-close:hover { background-image: url(assets/close-hover.png); }
+    #btn-close:active { background-image: url(assets/close-pressed.png); }
 
     /* ── SCROLL HINT ── */
     #scroll-hint {
@@ -117,10 +118,10 @@
       transition: opacity 0.7s var(--ease);
     }
     #scroll-hint.hidden { opacity: 0; pointer-events: none; }
-    .scroll-track { width: 1.5px; height: 52px; background: rgba(255,255,255,0.15); border-radius: 2px; position: relative; overflow: hidden; }
+    .scroll-track { width: 1.5px; height: 52px; background: rgba(14,14,14,0.15); border-radius: 2px; position: relative; overflow: hidden; }
     .scroll-track::after { content: ''; position: absolute; top: -100%; left: 0; width: 100%; height: 100%; background: var(--accent); border-radius: 2px; animation: track-slide 1.6s var(--ease) infinite; }
     @keyframes track-slide { 0% { top: -100%; } 50% { top: 0%; } 100% { top: 100%; } }
-    .scroll-arrow { display: block; margin-top: 6px; filter: drop-shadow(0 0 4px rgba(255,255,255,0.6)); animation: arrow-pulse 1.6s var(--ease) infinite; }
+    .scroll-arrow { display: block; margin-top: 6px;  animation: arrow-pulse 1.6s var(--ease) infinite; }
     @keyframes arrow-pulse { 0%, 100% { opacity: 0.4; transform: translateY(0); } 50% { opacity: 1; transform: translateY(5px); } }
 
     /* ── PROGRESS ── */
@@ -140,15 +141,20 @@
       .scroll-track::after, .scroll-arrow { animation: none; }
     }
 
-    /* ══════════════ Square Design Residence ══════════════ */
+    /* ══════════════ Art Design Residence ══════════════ */
+    :root { --glow: linear-gradient(90deg, #1FC9A2 0%, #4B2E83 52%, #D2432F 100%); }
     body { background: var(--bg) url(assets/bg.png) center/cover no-repeat; }
-    .rule { height: 2px; background: linear-gradient(90deg, #FFFFFF, #D4D8DB, #BFC4C8); box-shadow: 0 0 10px rgba(255,255,255,.7); }
-    .eyebrow, .card .sub, .unit .kind, .card li::before { color: #E6E8EA; }
-    .card { background: rgba(165,90,58,0.72); border-top: none; border-radius: 4px; position: relative; }
-    .card::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 2px; background: linear-gradient(90deg, #FFFFFF, #D4D8DB, #BFC4C8); }
-    .unit { border-radius: 4px; background: rgba(143,69,39,0.55); }
-    .legal { background: rgba(10,11,12,0.7); }
-    #progress { background: linear-gradient(90deg, #FFFFFF, #D4D8DB, #BFC4C8); height: 3px; }
+    .rule { height: 2px; background: var(--glow); }
+    .card { background: rgba(245,245,244,0.92); border-top: none; border-radius: 4px; position: relative; }
+    .card::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 2px; background: var(--glow); }
+    .unit { border-radius: 4px; background: rgba(255,255,255,0.8); }
+    .units { grid-template-columns: repeat(4, 1fr); }
+    .legal { background: rgba(245,245,244,0.92); }
+    .legal .brand img { width: min(240px, 60vw); }
+    .legal .fine { font-size: 11px; line-height: 1.8; letter-spacing: 0.04em; color: var(--text); margin-bottom: 14px; }
+    #progress { background: var(--glow); height: 3px; }
+    @media (max-width: 1200px) { .units { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 900px) { .units { grid-template-columns: 1fr; } }
   </style>
 </head>
 <body>
@@ -158,7 +164,7 @@
 <div id="scroll-hint">
   <div class="scroll-track"></div>
   <svg class="scroll-arrow" width="16" height="10" viewBox="0 0 16 10" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-    <path d="M1 1l7 7 7-7" stroke="rgba(255,255,255,0.92)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M1 1l7 7 7-7" stroke="rgba(14,14,14,0.85)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
   </svg>
 </div>
 
@@ -169,7 +175,7 @@
   <!-- Capa -->
   <section id="hero">
     <div class="hero-in">
-      <img src="assets/logo.png" alt="Square Design Residence" draggable="false">
+      <img src="assets/logo.png" alt="Art Design Residence" draggable="false">
     </div>
   </section>
 
@@ -180,54 +186,49 @@
     <h2>Diferenciais do empreendimento.</h2>
     <div class="cols">
       <div class="card">
-        <h3>Social e trabalho</h3>
+        <h3>Social e convivência</h3>
         <p class="sub">Áreas comuns</p>
         <ol>
-          <li>Hall Social</li>
-          <li>Games</li>
-          <li>Sports Bar</li>
-          <li>Brinquedoteca</li>
-          <li>Coworking</li>
-          <li>Espaço Gourmet</li>
+          <li>Acesso de Pedestres</li>
+          <li>Porte-Cochère</li>
+          <li>Lobby com Obra de Arte</li>
           <li>Salão de Festas</li>
+          <li>Apoio Salão de Festas</li>
+          <li>Brinquedoteca</li>
+          <li>Games</li>
+          <li>Área Gourmet</li>
+          <li>Sports Bar no Rooftop</li>
+          <li>Gourmet com Piscina Privativa no Rooftop</li>
         </ol>
       </div>
       <div class="card">
         <h3>Lazer e esportes</h3>
         <p class="sub">Águas, quadras e convivência</p>
-        <ol style="--start:8" start="8">
-          <li>Piscina Adulto</li>
-          <li>Piscina Coberta</li>
+        <ol style="--start:11" start="11">
+          <li>Piscina Panorâmica com Raia de 25 m</li>
+          <li>Lounge da Piscina</li>
+          <li>Piscina com Mirante</li>
+          <li>Piscina Coberta Aquecida</li>
           <li>Piscina Infantil</li>
-          <li>Deck Molhado</li>
-          <li>Solarium</li>
-          <li>Espaço Gourmet com Piscina Privativa</li>
-          <li>Ofurô</li>
-          <li>Beach Tennis &amp; Lounge Bar</li>
           <li>Quadra Poliesportiva</li>
+          <li>Beach Tennis</li>
           <li>Playground</li>
-          <li>Lounge</li>
-          <li>Churrasqueira</li>
-          <li>Sky Lounge</li>
-          <li>Sky Bar</li>
-          <li>Mirante</li>
+          <li>Redário</li>
         </ol>
       </div>
       <div class="card">
-        <h3>Saúde e serviços</h3>
-        <p class="sub">Bem-estar e conveniência</p>
-        <ol style="--start:23" start="23">
-          <li>Academia</li>
-          <li>Pilates</li>
-          <li>Sky Fitness</li>
-          <li>Spa</li>
-          <li>Sauna Panorâmica com Mergulho</li>
+        <h3>Bem-estar e serviços</h3>
+        <p class="sub">Saúde e conveniência</p>
+        <ol style="--start:20" start="20">
+          <li>Fitness</li>
+          <li>Espaço Yoga</li>
+          <li>Sauna Panorâmica com Vista para a Mata</li>
+          <li>Área Wellness com Spa Quente e Frio</li>
           <li>Espaço Massagem</li>
-          <li>Espaço Beleza</li>
+          <li>Espaço Beauty</li>
           <li>Delivery</li>
-          <li>Car Wash</li>
+          <li>Espaço para Mini Mercado</li>
           <li>Bicicletário</li>
-          <li>Depósitos</li>
         </ol>
       </div>
     </div>
@@ -239,17 +240,18 @@
     <div class="rule"></div>
     <h2>Metragens.</h2>
     <div class="units">
-      <div class="unit"><div class="m2">94<sup>m²</sup></div><p class="kind">Final 3</p><p>3 suítes.</p></div>
-      <div class="unit"><div class="m2">94<sup>m²</sup></div><p class="kind">Final 6</p><p>3 suítes.</p></div>
-      <div class="unit"><div class="m2">118<sup>m²</sup></div><p class="kind">Finais 1 e 2</p><p>3 suítes.</p></div>
-      <div class="unit"><div class="m2">121<sup>m²</sup></div><p class="kind">Finais 4 e 5</p><p>3 suítes.</p></div>
+      <div class="unit"><div class="m2">58<sup>m²</sup></div><p class="kind">Finais 1, 4, 5 e 8</p><p>2 dormitórios · 2 vagas*</p></div>
+      <div class="unit"><div class="m2">79<sup>m²</sup></div><p class="kind">Finais 6 e 7</p><p>3 dormitórios · 2 vagas.</p></div>
+      <div class="unit"><div class="m2">90<sup>m²</sup></div><p class="kind">Finais 2 e 3</p><p>3 suítes · 2 vagas.</p></div>
+      <div class="unit"><div class="m2">157<sup>m²</sup></div><p class="kind">Duplex · Finais 6 e 7</p><p>4 suítes · 3 vagas.</p></div>
     </div>
-    <p class="note">Móveis, objetos e acabamentos das imagens são sugestões de decoração. Consulte o memorial descritivo.</p>
+    <p class="note">*Os apartamentos de finais 01, 04, 05 e 08, do 1º ao 6º andar, e o apartamento de final 08 do 7º andar, terão direito a 1 vaga de carro e 1 vaga de moto. Móveis, objetos e acabamentos das imagens são sugestões de decoração. Consulte o memorial descritivo.</p>
   </section>
 
   <section class="legal">
     <div class="legal-in">
-      <div class="brand"><img src="assets/logo.png" alt="Square Design Residence" draggable="false"></div>
+      <div class="brand"><img src="assets/logo.png" alt="Art Design Residence" draggable="false"></div>
+      <p class="fine">Av. Verte Ville, 712 e Rua Vicente de Carvalho, 173 — 18 do Forte, Alphaville, Barueri-SP · Torre única · 228 unidades · 35 andares (29 tipos) · 5 elevadores · Terreno de 3.905,89 m²<br>Incorporação: RSF Empreendimentos · Intermediação: Upgrade Imóveis<br>Projeto arquitetônico e interiores: Luis Café &amp; Vivian Contri Arquitetura · Paisagismo: Faisal &amp; Bruna Cagnacci Arquitetos Paisagistas</p>
       <p><b>Importante</b> — Ilustrações, fotos, mobiliário, vegetação e peças de decoração têm caráter exclusivamente promocional, por se tratar de bem a ser construído. As áreas mencionadas são aproximadas e podem variar de acordo com o projeto final e a unidade.</p>
     </div>
   </section>

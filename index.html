@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Galeria — Square Design Residence</title>
+  <title>Galeria — Art Design Residence</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
@@ -11,17 +11,17 @@
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
     :root {
-      /* Square Design — grafite (assets/bg.png) */
-      --bg: #161819;             /* primária — fundo */
-      --surface: #1F2224;        /* superfície de card (primária +luz) */
-      --surface-2: #282C2F;      /* superfície elevada / hover */
-      --dark: #FFFFFF;           /* terciária — texto / foreground */
-      --text-soft: rgba(255,255,255,0.68);
-      --border: rgba(255,255,255,0.12);
-      --border-strong: rgba(255,255,255,0.28);
-      --accent: #FFFFFF;         /* secundária — destaque / estado ativo */
-      --accent-ink: #0F1011;     /* texto sobre fundo de destaque */
-      --accent-soft: rgba(255,255,255,0.18);
+      /* Art Design Residence — branco + tinta (assets/bg.png) */
+      --bg: #FFFFFF;             /* primária — fundo */
+      --surface: #F5F5F4;        /* superfície de card */
+      --surface-2: #ECECEB;      /* superfície elevada / hover */
+      --dark: #0E0E0E;           /* texto / foreground (cor do logo) */
+      --text-soft: rgba(14,14,14,0.62);
+      --border: rgba(14,14,14,0.12);
+      --border-strong: rgba(14,14,14,0.28);
+      --accent: #0E0E0E;         /* destaque / estado ativo */
+      --accent-ink: #FFFFFF;     /* texto sobre fundo de destaque */
+      --accent-soft: rgba(14,14,14,0.08);
       --white: #FFFFFF;
       --font-serif: 'Cormorant Garamond', Georgia, serif;
       --font-sans: 'Inter', system-ui, sans-serif;
@@ -104,7 +104,7 @@
     }
     @media (hover: hover) { .f-btn:hover { border-color: var(--accent); background: var(--accent-soft); } }
     .f-btn:active { border-color: var(--accent); background: var(--accent-soft); }
-    .f-btn.active { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); box-shadow: 0 4px 14px rgba(255,255,255,0.35); }
+    .f-btn.active { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); box-shadow: 0 4px 14px rgba(14,14,14,0.35); }
     .f-btn:active { transform: scale(0.97); }
 
     /* Sub-filter */
@@ -177,9 +177,9 @@
       inset: 0;
       background: linear-gradient(
         90deg,
-        rgba(255,255,255,0.03) 0%,
-        rgba(255,255,255,0.10) 40%,
-        rgba(255,255,255,0.03) 80%
+        rgba(14,14,14,0.03) 0%,
+        rgba(14,14,14,0.10) 40%,
+        rgba(14,14,14,0.03) 80%
       );
       background-size: 800px 100%;
       animation: shimmer 1.4s infinite linear;
@@ -264,7 +264,7 @@
       transform: scale(0.75);
       transition: opacity 0.25s var(--ease), transform 0.3s var(--spring);
       color: var(--accent-ink);
-      box-shadow: 0 4px 14px rgba(255,255,255,0.45);
+      box-shadow: 0 4px 14px rgba(14,14,14,0.45);
       z-index: 2;
     }
     .g-card.loaded:hover .card-zoom { opacity: 1; transform: scale(1); }
@@ -548,18 +548,18 @@
       font-weight: 500;
       letter-spacing: 0.1em;
       text-transform: uppercase;
-      color: rgba(255,255,255,0.4);
+      color: rgba(14,14,14,0.4);
       margin-top: 4px;
     }
     #lb-counter {
       font-size: 11px;
-      color: rgba(255,255,255,0.35);
+      color: rgba(14,14,14,0.35);
       letter-spacing: 0.06em;
       padding-top: 4px;
     }
     #lb-close {
       width: 38px; height: 38px;
-      border: 1px solid rgba(255,255,255,0.25);
+      border: 1px solid rgba(14,14,14,0.25);
       background: transparent;
       cursor: pointer;
       display: flex; align-items: center; justify-content: center;
@@ -612,7 +612,7 @@
       font-weight: 600;
       letter-spacing: 0.12em;
       text-transform: uppercase;
-      color: rgba(255,255,255,0.5);
+      color: rgba(14,14,14,0.5);
       flex-shrink: 0;
     }
     .dual-col img {
@@ -628,7 +628,7 @@
       top: 50%;
       transform: translateY(-50%);
       width: 46px; height: 46px;
-      border: 1px solid rgba(255,255,255,0.18);
+      border: 1px solid rgba(14,14,14,0.18);
       background: transparent;
       cursor: pointer;
       display: flex; align-items: center; justify-content: center;
@@ -652,10 +652,10 @@
     }
     #lb-notice {
       font-size: 10.5px;
-      color: rgba(255,255,255,0.35);
+      color: rgba(14,14,14,0.35);
       letter-spacing: 0.06em;
       padding: 6px 18px;
-      border: 1px solid rgba(255,255,255,0.1);
+      border: 1px solid rgba(14,14,14,0.1);
       border-radius: 40px;
     }
     #lb-notice:empty { display: none; }
@@ -668,7 +668,7 @@
     }
     .lb-zoom-btn {
       width: 32px; height: 32px;
-      border: 1px solid rgba(255,255,255,0.22);
+      border: 1px solid rgba(14,14,14,0.22);
       background: transparent;
       cursor: pointer;
       display: flex; align-items: center; justify-content: center;
@@ -685,7 +685,7 @@
     .lb-zoom-btn:disabled { opacity: 0.2; cursor: default; }
     #lb-zoom-level {
       font-size: 10.5px;
-      color: rgba(255,255,255,0.45);
+      color: rgba(14,14,14,0.45);
       letter-spacing: 0.06em;
       min-width: 36px;
       text-align: center;
@@ -775,7 +775,7 @@
         grid-row: 2;
         width: 42px; height: 42px;
         background: transparent;
-        border-color: rgba(255,255,255,0.3);
+        border-color: rgba(14,14,14,0.3);
       }
       #lb-prev { grid-column: 1; justify-self: end; }
       #lb-next { grid-column: 2; justify-self: start; }
@@ -813,19 +813,19 @@
   
     #btn-close { border:none !important; border-radius:0 !important; width:45px !important; height:45px !important; background:url(assets/close-normal.png) center/100% 100% no-repeat !important; color:transparent; padding:0; backdrop-filter:none; -webkit-backdrop-filter:none; }
     #btn-close:active { background-image:url(assets/close-pressed.png) !important; }
-    @media (hover: hover) { #btn-close:hover { background:url(assets/close-pressed.png) center/100% 100% no-repeat !important; border:none !important; border-radius:0 !important; width:45px !important; height:45px !important; } }
+    @media (hover: hover) { #btn-close:hover { background:url(assets/close-hover.png) center/100% 100% no-repeat !important; border:none !important; border-radius:0 !important; width:45px !important; height:45px !important; } }
 
     #lb-close { border:none !important; border-radius:0 !important; width:45px !important; height:45px !important; background:url(assets/close-normal.png) center/100% 100% no-repeat !important; color:transparent; padding:0; backdrop-filter:none; -webkit-backdrop-filter:none; }
     #lb-close:active { background-image:url(assets/close-pressed.png) !important; }
-    @media (hover: hover) { #lb-close:hover { background:url(assets/close-pressed.png) center/100% 100% no-repeat !important; border:none !important; border-radius:0 !important; width:45px !important; height:45px !important; } }
+    @media (hover: hover) { #lb-close:hover { background:url(assets/close-hover.png) center/100% 100% no-repeat !important; border:none !important; border-radius:0 !important; width:45px !important; height:45px !important; } }
 
     /* ══════════════ DESIGN v2 ══════════════ */
     :root {
-      --text-soft: rgba(255,255,255,0.68);
-      --border: rgba(255,255,255,0.14);
-      --border-strong: rgba(255,255,255,0.36);
-      --accent-soft: rgba(255,255,255,0.20);
-      --glass: rgba(22,24,25,0.90);
+      --text-soft: rgba(14,14,14,0.62);
+      --border: rgba(14,14,14,0.12);
+      --border-strong: rgba(14,14,14,0.30);
+      --accent-soft: rgba(14,14,14,0.08);
+      --glass: rgba(255,255,255,0.90);
     }
 
     /* Barra superior fixa (vidro escuro) */
@@ -850,8 +850,8 @@
     /* Subcategorias: pílulas */
     #filter-sub.open { max-height: 64px; }
     #filter-sub-inner { padding: 6px 32px 14px; gap: 8px; }
-    .sf-btn { padding: 7px 18px; font-size: 11px; font-weight: 500; letter-spacing: 0.06em; color: var(--dark); background: rgba(255,255,255,0.10); border: 1px solid transparent; border-radius: 999px; opacity: 1; }
-    @media (hover: hover) { .sf-btn:hover { background: rgba(255,255,255,0.22); border-color: transparent; color: var(--dark); } }
+    .sf-btn { padding: 7px 18px; font-size: 11px; font-weight: 500; letter-spacing: 0.06em; color: var(--dark); background: rgba(14,14,14,0.10); border: 1px solid transparent; border-radius: 999px; opacity: 1; }
+    @media (hover: hover) { .sf-btn:hover { background: rgba(14,14,14,0.22); border-color: transparent; color: var(--dark); } }
     .sf-btn:active { background: var(--accent); color: var(--accent-ink); border-color: transparent; }
     .sf-btn.active { background: var(--accent); color: var(--accent-ink); border-color: transparent; box-shadow: 0 4px 14px rgba(0,0,0,0.28); }
 
@@ -878,17 +878,17 @@
     #g-disclaimer { color: var(--dark); opacity: 0.7; }
 
     /* ── Barra de rolagem: fina, em pílula, cor do projeto ── */
-    #g-scroll { scrollbar-width: thin; scrollbar-color: #7A3A1F rgba(255,255,255,0.22); }
+    #g-scroll { scrollbar-width: thin; scrollbar-color: #161616 rgba(14,14,14,0.08); }
     #g-scroll::-webkit-scrollbar { width: 12px; height: 12px; }
-    #g-scroll::-webkit-scrollbar-track { background: rgba(255,255,255,0.22); margin: 6px 0; }
-    #g-scroll::-webkit-scrollbar-thumb { background: #7A3A1F; background-clip: padding-box; border: 4px solid transparent; border-radius: 999px; min-height: 48px; transition: background 0.2s; }
-    #g-scroll::-webkit-scrollbar-thumb:hover { background: #6B7176; background-clip: padding-box; border-width: 3px; }
+    #g-scroll::-webkit-scrollbar-track { background: rgba(14,14,14,0.08); margin: 6px 0; }
+    #g-scroll::-webkit-scrollbar-thumb { background: #161616; background-clip: padding-box; border: 4px solid transparent; border-radius: 999px; min-height: 48px; transition: background 0.2s; }
+    #g-scroll::-webkit-scrollbar-thumb:hover { background: #4A4A4A; background-clip: padding-box; border-width: 3px; }
     #g-scroll::-webkit-scrollbar-corner { background: transparent; }
-    #lb-dual { scrollbar-width: thin; scrollbar-color: #7A3A1F rgba(255,255,255,0.22); }
+    #lb-dual { scrollbar-width: thin; scrollbar-color: #161616 rgba(14,14,14,0.08); }
     #lb-dual::-webkit-scrollbar { width: 12px; height: 12px; }
-    #lb-dual::-webkit-scrollbar-track { background: rgba(255,255,255,0.22); margin: 6px 0; }
-    #lb-dual::-webkit-scrollbar-thumb { background: #7A3A1F; background-clip: padding-box; border: 4px solid transparent; border-radius: 999px; min-height: 48px; transition: background 0.2s; }
-    #lb-dual::-webkit-scrollbar-thumb:hover { background: #6B7176; background-clip: padding-box; border-width: 3px; }
+    #lb-dual::-webkit-scrollbar-track { background: rgba(14,14,14,0.08); margin: 6px 0; }
+    #lb-dual::-webkit-scrollbar-thumb { background: #161616; background-clip: padding-box; border: 4px solid transparent; border-radius: 999px; min-height: 48px; transition: background 0.2s; }
+    #lb-dual::-webkit-scrollbar-thumb:hover { background: #4A4A4A; background-clip: padding-box; border-width: 3px; }
     #lb-dual::-webkit-scrollbar-corner { background: transparent; }
     #g-disclaimer { color: var(--text-soft); }
 
@@ -896,11 +896,11 @@
     .lb-nav { border: none !important; border-radius:0 !important; width:45px !important; height:45px !important; padding: 0; color: transparent; background-repeat: no-repeat !important; background-position: center !important; background-size: 100% 100% !important; }
     #lb-prev { background-image: url(assets/voltar-normal.png) !important; }
     #lb-next { background-image: url(assets/proximo-normal.png) !important; }
-    #lb-prev:active { background-image: url(assets/voltar-pressed.png) !important; }
-    #lb-next:active { background-image: url(assets/proximo-pressed.png) !important; }
+    #lb-prev:active { background-image: url(assets/voltar-hover.png) !important; }
+    #lb-next:active { background-image: url(assets/proximo-hover.png) !important; }
     @media (hover: hover) {
-      #lb-prev:hover { background-image: url(assets/voltar-pressed.png) !important; }
-      #lb-next:hover { background-image: url(assets/proximo-pressed.png) !important; }
+      #lb-prev:hover { background-image: url(assets/voltar-hover.png) !important; }
+      #lb-next:hover { background-image: url(assets/proximo-hover.png) !important; }
     }
     .lb-nav, .lb-nav:hover, .lb-nav:active { background-color: transparent !important; box-shadow: none !important; }
     .lb-nav:disabled { opacity: 0.18; }
@@ -919,32 +919,39 @@
     @media (hover: hover) { .btn-see-both:hover { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); } }
     .cob-hint { color: var(--text-soft); }
   
-    /* ══════════════ Square Design Residence ══════════════ */
+    /* ══════════════ Art Design Residence ══════════════ */
     :root {
-      --glow: linear-gradient(90deg, #FFFFFF 0%, #E6E8EA 55%, #BFC4C8 100%);
-      --fill: linear-gradient(90deg, #F4F5F6 0%, #D9DCDF 100%);
+      /* faixa de cores do logo: verde-água → violeta → vermelho */
+      --glow: linear-gradient(90deg, #1FC9A2 0%, #4B2E83 52%, #D2432F 100%);
+      --fill: #0E0E0E;
     }
     #g-header, #g-filters { background: transparent; -webkit-backdrop-filter: none; backdrop-filter: none; }
     #g-filters { box-shadow: none; }
-    #g-logo { height: 36px; }
+    #g-logo { height: 56px; }
     #g-count { padding-left: 14px; border-left: 1px solid var(--border-strong); }
-    .f-btn::after { background: var(--glow); border-radius: 0; box-shadow: 0 0 10px rgba(255,255,255,.7); }
+    .f-btn::after { background: var(--glow); border-radius: 0; box-shadow: none; }
     /* botões retos, no padrão dos botões fechar/voltar/próximo */
-    .sf-btn { border-radius: 3px; background: #0F1011; border: 1px solid rgba(255,255,255,0.18); }
-    @media (hover: hover) { .sf-btn:hover { background: #fff; color: #0F1011; border-color: #fff; } }
-    .sf-btn:active, .sf-btn.active { background: var(--fill); color: #0F1011; border-color: transparent; }
-    @media (hover: hover) { .sf-btn.active:hover { background: var(--fill); color: #0F1011; } }
-    .g-card, .g-card.is-plant, .g-card.cob-card { border-radius: 4px; }
+    .sf-btn { border-radius: 3px; background: #fff; color: var(--dark); border: 1px solid var(--border-strong); }
+    @media (hover: hover) { .sf-btn:hover { background: var(--surface-2); color: var(--dark); border-color: var(--dark); } }
+    .sf-btn:active, .sf-btn.active { background: var(--fill); color: #fff; border-color: var(--fill); box-shadow: none; }
+    @media (hover: hover) { .sf-btn.active:hover { background: var(--fill); color: #fff; } }
+    .g-card, .g-card.is-plant, .g-card.cob-card { border-radius: 4px; box-shadow: 0 6px 20px rgba(14,14,14,0.12); }
+    .g-card:hover { box-shadow: 0 16px 36px rgba(14,14,14,0.20); }
     .g-card::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: var(--glow); transform: scaleX(0); transform-origin: left; transition: transform 0.4s var(--ease); z-index: 3; }
     .g-card.loaded:hover::after { transform: scaleX(1); }
-    .card-zoom { border-radius: 3px; background: #fff; color: #0F1011; }
+    /* legenda sobre a foto: texto claro no degradê escuro */
+    .card-overlay { color: #fff; background: linear-gradient(to top, rgba(10,10,10,0.86) 0%, rgba(10,10,10,0.32) 55%, transparent 100%); }
+    .card-zoom { border-radius: 3px; background: #0E0E0E; color: #fff; box-shadow: 0 4px 14px rgba(14,14,14,0.30); }
     .lb-zoom-btn, #lb-notice { border-radius: 3px; }
     #g-scroll::-webkit-scrollbar-thumb, #lb-dual::-webkit-scrollbar-thumb { border-radius: 3px; }
-    #g-scroll::-webkit-scrollbar-thumb:hover { background-color: #6B7176; }
-    #lightbox { background: rgba(22,24,25,0.98) url(assets/bg.png) center/cover no-repeat; }
-    /* plantas têm fundo claro no próprio arquivo */
-    .g-card.is-plant { background: #fff; }
-    @media (max-width: 700px) { #g-logo { height: 26px; } }
+    #g-scroll::-webkit-scrollbar-thumb:hover { background-color: #4A4A4A; }
+    #lightbox { background: #fff url(assets/bg.png) center/cover no-repeat; }
+    /* plantas: fundo branco com legenda clara */
+    .g-card.is-plant { background: #fff; border: 1px solid var(--border); }
+    .g-card.is-plant .card-overlay { color: var(--dark); background: var(--bg); border-top: 1px solid var(--border); }
+    .g-card.is-plant .card-sub { opacity: 0.6; }
+    .g-card::before { background: linear-gradient(105deg, rgba(14,14,14,0.03) 0%, rgba(14,14,14,0.08) 40%, rgba(14,14,14,0.03) 80%); }
+    @media (max-width: 700px) { #g-logo { height: 40px; } }
     @media (max-width: 420px) { #g-count { display: none; } }
   </style>
 </head>
@@ -954,7 +961,7 @@
 
   <!-- Header -->
   <header id="g-header">
-    <div id="g-brand"><img id="g-logo" src="assets/logo.png" alt="Square Design Residence"><span id="g-count"></span></div>
+    <div id="g-brand"><img id="g-logo" src="assets/logo.png" alt="Art Design Residence"><span id="g-count"></span></div>
     <button id="btn-close" title="Fechar galeria" aria-label="Fechar"></button>
   </header>
 
@@ -1020,7 +1027,7 @@
 // generate_thumbs.ps1 e acrescente uma linha add(...) / plant(...) abaixo.
 // ================================================================
 const GALLERY_CONFIG = {
-  projectName: 'Square Design Residence',
+  projectName: 'Art Design Residence',
   projectSub:  '',
 
   categories: [
@@ -1043,7 +1050,6 @@ const GALLERY_CONFIG = {
       id: 'areas-comuns', label: 'Áreas Comuns',
       subs: [
         { id: 'ac-social',    label: 'Social' },
-        { id: 'ac-coworking', label: 'Coworking' },
         { id: 'ac-servicos',  label: 'Serviços' },
       ]
     },
@@ -1058,10 +1064,10 @@ const GALLERY_CONFIG = {
       id: 'plantas', label: 'Plantas',
       subs: [
         { id: 'pl-implantacao', label: 'Implantação' },
-        { id: 'pl-94-f3',       label: '94 m² · Final 3' },
-        { id: 'pl-94-f6',       label: '94 m² · Final 6' },
-        { id: 'pl-118',         label: '118 m²' },
-        { id: 'pl-121',         label: '121 m²' },
+        { id: 'pl-58',          label: '58 m²' },
+        { id: 'pl-79',          label: '79 m²' },
+        { id: 'pl-90',          label: '90 m²' },
+        { id: 'pl-157',         label: '157 m² · Duplex' },
         { id: 'pl-decorados',   label: 'Decorados' },
       ]
     },
@@ -1085,78 +1091,88 @@ const plant = (subCategory, title, path) =>
 const render = (subCategory, title, path, subtitle) =>
   add('plantas', subCategory, title, path, { subtitle });
 
+// Títulos conforme o book "Art Design Residence". Arquivos em assets/imagens e assets/plantas.
 // ═══ FACHADAS ═══
-add('fachadas', 'fa-fachadas', 'Fachada', 'EXTERNAS/Fachada.jpg');
-add('fachadas', 'fa-fachadas', 'Fachada – Vista 2', 'EXTERNAS/Fachada_02.jpg');
-add('fachadas', 'fa-fachadas', 'Fachada – Vista 3', 'EXTERNAS/Fachada_03.jpg');
-add('fachadas', 'fa-fachadas', 'Portaria', 'EXTERNAS/Portaria.jpg');
-add('fachadas', 'fa-fachadas', 'Porte-Cochère', 'EXTERNAS/Porte_Cochere.jpg');
-add('fachadas', 'fa-fachadas', 'Obra de Arte na Entrada', 'EXTERNAS/Obra_de_Arte_na_Entrada.jpg');
-add('fachadas', 'fa-aereas', 'Vista Extraordinária', 'EXTERNAS/Vista_Extraordinaria.jpg');
+add('fachadas', 'fa-fachadas', 'Fachada', 'imagens/JDI10_ST1_R05_01_Fachada.jpg');
+add('fachadas', 'fa-fachadas', 'Fachada – Vista 2', 'imagens/JDI10_ST1_R04_28_Fachada_2.jpg');
+add('fachadas', 'fa-fachadas', 'Fachada – Vista 3', 'imagens/JDI10_ST1_R04_29_Fachada_3.jpg');
+add('fachadas', 'fa-fachadas', 'Fachada – Vista Panorâmica Noturna', 'imagens/Fachada_Noturna_Panoramica.jpg');
+add('fachadas', 'fa-fachadas', 'Portaria', 'imagens/JDI10_ST1_R05_02_Portaria.jpg');
+add('fachadas', 'fa-fachadas', 'Portaria – Vista 2', 'imagens/JDI10_ST1_R04_30_Portaria_2__00.jpg');
+add('fachadas', 'fa-aereas', 'Vista para Mata', 'imagens/Vista_para_Mata.jpg');
+add('fachadas', 'fa-aereas', 'Vista Aérea – Torre', 'imagens/JDI10_ST1_R05_39_VOO_TORRE_01_00.jpg');
+add('fachadas', 'fa-aereas', 'Vista Aérea – Lazer', 'imagens/JDI10_ST1_R04_38_Voo_Lazer.jpg');
 
 // ═══ LAZER ═══
-add('lazer', 'lz-piscinas', 'Piscina', 'EXTERNAS/Piscina.jpg');
-add('lazer', 'lz-piscinas', 'Piscina Infantil', 'EXTERNAS/Piscina_Infantil.jpg');
-add('lazer', 'lz-piscinas', 'Piscina Coberta', 'INTERNAS/Piscina_Coberta.jpg');
-add('lazer', 'lz-piscinas', 'Espaço Gourmet com Piscina Privativa', 'EXTERNAS/Espaco_Gourmet_com_Piscina_Privativa.jpg');
-add('lazer', 'lz-piscinas', 'Ofurô', 'EXTERNAS/Ofuro.jpg');
-add('lazer', 'lz-esportes', 'Quadra Poliesportiva', 'EXTERNAS/Quadra_Poliesportiva.jpg');
-add('lazer', 'lz-esportes', 'Beach Tennis & Lounge Bar', 'EXTERNAS/Beach_Tennis_e_Lounge_Bar.jpg');
-add('lazer', 'lz-convivencia', 'Playground', 'EXTERNAS/Playground.jpg');
-add('lazer', 'lz-convivencia', 'Fogo de Chão', 'EXTERNAS/Fogo_de_Chao.jpg');
-add('lazer', 'lz-convivencia', 'Sky Lounge', 'EXTERNAS/Sky_Lounge.jpg');
+add('lazer', 'lz-piscinas', 'Piscina Panorâmica com Raia de 25 m', 'imagens/JDI10_ST1_R03_45_Piscina_Adulto_F.jpg');
+add('lazer', 'lz-piscinas', 'Vista Panorâmica da Piscina', 'imagens/JDI10_ST1_R04_32_Piscina_Adulto_C.jpg');
+add('lazer', 'lz-piscinas', 'Lounge da Piscina', 'imagens/JDI10_ST1_R06_31_Piscina_Adulto_B.jpg');
+add('lazer', 'lz-piscinas', 'Piscina Adulto com Bangalô', 'imagens/JDI10_ST1_R04_08_Piscina_Adulto_A_01.jpg');
+add('lazer', 'lz-piscinas', 'Piscina Infantil', 'imagens/JDI10_ST1_R05_07_Piscina_Infantil_01.jpg');
+add('lazer', 'lz-piscinas', 'Piscina com Mirante e Piscina Coberta Aquecida', 'imagens/JDI10_ST2_R03_13_Piscina_Coberta.jpg');
+add('lazer', 'lz-piscinas', 'Gourmet com Piscina Privativa no Rooftop – Piscina', 'imagens/Gourmet_Piscina_Privativa_Rooftop_Piscina.jpg');
+add('lazer', 'lz-esportes', 'Quadra Poliesportiva', 'imagens/JDI10_ST1_R04_05_Quadra_Recreativa.jpg');
+add('lazer', 'lz-esportes', 'Beach Tennis', 'imagens/JDI10_ST1_R04_04_Quadra_Beach_Tennis.jpg');
+add('lazer', 'lz-convivencia', 'Playground', 'imagens/JDI10_ST1_R03_35_Playground_B.jpg');
+add('lazer', 'lz-convivencia', 'Redário', 'imagens/JDI10_ST1_R04_12_Redario.jpg');
+add('lazer', 'lz-convivencia', 'Salão de Festas Externo', 'imagens/JDI10_ST1_R04_03_Apoio_Salao_Festasv1.jpg');
+add('lazer', 'lz-convivencia', 'Área Gourmet', 'imagens/JDI10_ST1_R04_06_Churrasqueira.jpg');
 
 // ═══ ÁREAS COMUNS ═══
-add('areas-comuns', 'ac-social', 'Lobby Social', 'INTERNAS/Lobby_Social.jpg');
-add('areas-comuns', 'ac-social', 'Espaço Gourmet', 'INTERNAS/Espaco_Gourmet.jpg');
-add('areas-comuns', 'ac-social', 'Salão de Festas', 'INTERNAS/Salao_de_Festas.jpg');
-add('areas-comuns', 'ac-social', 'Brinquedoteca', 'INTERNAS/Brinquedoteca.jpg');
-add('areas-comuns', 'ac-social', 'Sports Bar', 'INTERNAS/Sports_Bar.jpg');
-add('areas-comuns', 'ac-social', 'Games', 'INTERNAS/Games.jpg');
-add('areas-comuns', 'ac-coworking', 'Coworking', 'INTERNAS/Coworking.jpg');
-add('areas-comuns', 'ac-servicos', 'Delivery', 'INTERNAS/Delivery.jpg');
-add('areas-comuns', 'ac-servicos', 'Depósitos', 'EXTERNAS/Deposito.jpg');
-add('areas-comuns', 'ac-servicos', 'Bicicletário', 'INTERNAS/Bicicletario.jpg');
-add('areas-comuns', 'ac-servicos', 'Car Wash', 'INTERNAS/Car_Wash.jpg');
-add('areas-comuns', 'ac-servicos', 'Espaço Beleza', 'INTERNAS/Espaco_Beleza.jpg');
+add('areas-comuns', 'ac-social', 'Lobby com Obra de Arte', 'imagens/JDI10_ST2_R05_19_Lobby_Social.jpg');
+add('areas-comuns', 'ac-social', 'Lobby com Obra de Arte – Vista 2', 'imagens/JDI10_ST2_R04_46_Lobby_Social_2.jpg');
+add('areas-comuns', 'ac-social', 'Salão de Festas', 'imagens/JDI10_ST2_R05_17_Salao_Festas.jpg');
+add('areas-comuns', 'ac-social', 'Brinquedoteca', 'imagens/JDI10_ST2_R04_16_Brinquedoteca.jpg');
+add('areas-comuns', 'ac-social', 'Games', 'imagens/JDI10_ST2_R05_15_Gamer.jpg');
+add('areas-comuns', 'ac-social', 'Sports Bar no Rooftop', 'imagens/JDI10_ST2_R05_22_Sports_Bar.jpg');
+add('areas-comuns', 'ac-social', 'Gourmet com Piscina Privativa no Rooftop', 'imagens/JDI10_ST2_R05_23_Gourmet_03.jpg');
+add('areas-comuns', 'ac-servicos', 'Delivery', 'imagens/JDI10_ST2_R03_20_Delivery.jpg');
+add('areas-comuns', 'ac-servicos', 'Espaço para Mini Mercado', 'imagens/JDI10_ST2_R02_21_Mini_Market.jpg');
+add('areas-comuns', 'ac-servicos', 'Bicicletário', 'imagens/JDI10_ST4_R02_49_Bicicletario.jpg');
+add('areas-comuns', 'ac-servicos', 'Espaço Beauty', 'imagens/JDI10_ST2_R04_14_Beauty_Care.jpg');
 
 // ═══ BEM-ESTAR ═══
-add('bem-estar', 'be-fitness', 'Academia', 'INTERNAS/Academia.jpg');
-add('bem-estar', 'be-fitness', 'Academia – Vista 2', 'INTERNAS/Academia_02.jpg');
-add('bem-estar', 'be-fitness', 'Pilates', 'INTERNAS/Pilates.jpg');
-add('bem-estar', 'be-fitness', 'Sky Fitness', 'EXTERNAS/Sky_Fitness.jpg');
-add('bem-estar', 'be-spa', 'Sauna Panorâmica com Mergulho', 'EXTERNAS/Sauna_Panoramica_com_Mergulho.jpg');
-add('bem-estar', 'be-spa', 'Espaço Massagem', 'INTERNAS/Espaco_Massagem.jpg');
+add('bem-estar', 'be-fitness', 'Fitness', 'imagens/JDI10_ST2_R03_18_Academia.jpg');
+add('bem-estar', 'be-fitness', 'Espaço Yoga', 'imagens/JDI10_ST1_R06_11_Espaco_Yoga.jpg');
+add('bem-estar', 'be-spa', 'Área Wellness com Spa Quente e Frio', 'imagens/JDI10_ST1_R04_36_SPA.jpg');
+add('bem-estar', 'be-spa', 'Área Wellness com Spa Quente e Frio – Vista 2', 'imagens/JDI10_ST1_R04_37_SPA_2_.jpg');
+add('bem-estar', 'be-spa', 'Sauna Panorâmica com Vista para a Mata', 'imagens/JDI10_ST1_R04_09_Sauna.jpg');
+add('bem-estar', 'be-spa', 'Espaço Massagem', 'imagens/JDI10_ST1_R04_10_Espaco_Massagem_01.jpg');
 
 // ═══ PLANTAS / pl-implantacao ═══
-plant('pl-implantacao', 'Implantação Térreo', 'PLANTAS/Implantacao_Terreo.jpg');
-plant('pl-implantacao', 'Implantação Rooftop – 41º Andar', 'PLANTAS/Implantacao_Rooftop.jpg');
-plant('pl-implantacao', 'Masterplan', 'MASTERPLAN/Masterplan.jpg');
+plant('pl-implantacao', 'Implantação Térreo', 'plantas/JDI10_FP1_R04_01_Impl_Atrio_00.jpg');
+plant('pl-implantacao', 'Implantação Rooftop – 29º Pavimento', 'plantas/JDI10_FP1_R02_06_Rooftop.jpg');
+plant('pl-implantacao', 'Masterplan', 'masterplan/Masterplan.jpg');
 
 // Cada metragem: planta humanizada + perspectiva (quando houver) + planta ampliada
-// ═══ PLANTAS / pl-94-f3 ═══
-plant('pl-94-f3', 'Planta Final 3 – 94 m² · 3 suítes', 'PLANTAS/Planta_94m2_Final_3.jpg');
-render('pl-94-f3', 'Living do Decorado – 94 m²', 'LIVING/Living_Decorado_94m2.jpg', '94 m²');
-plant('pl-94-f3', 'Final 3 – Opção Sala Ampliada – 94 m²', 'PLANTAS/Planta_94m2_Final_3_Ampliada.jpg');
+// ═══ PLANTAS / pl-58 ═══
+plant('pl-58', 'Planta 58 m² · Final 5 · 2 dormitórios', 'plantas/JDI10_FP_R05_09_Final_05.jpg');
+render('pl-58', 'Living de 58 m²', 'plantas/JDI10_ST3_R05_24_Living_Decorado_58m.jpg', '58 m²');
+plant('pl-58', 'Planta Ampliada 58 m² · Final 5', 'plantas/JDI10_FP2_R05_13_Final_05_Ampliada.jpg');
+plant('pl-58', 'Planta 58 m² · Final 8 · 2 dormitórios', 'plantas/JDI10_FP_R06_07_Final_08_00.jpg');
+plant('pl-58', 'Planta Ampliada 58 m² · Final 8', 'plantas/JDI10_FP2_R06_11_Final_08_Ampliada.jpg');
 
-// ═══ PLANTAS / pl-94-f6 ═══
-plant('pl-94-f6', 'Planta Final 6 – 94 m² · 3 suítes', 'PLANTAS/Planta_94m2_Final_6.jpg');
-plant('pl-94-f6', 'Final 6 – Opção Sala Ampliada – 94 m²', 'PLANTAS/Planta_94m2_Final_6_Ampliada.jpg');
+// ═══ PLANTAS / pl-79 ═══
+plant('pl-79', 'Planta 79 m² · Final 6 · 3 dormitórios', 'plantas/JDI10_FP_R05_10_Final_06_1.jpg');
+render('pl-79', 'Living de 79 m²', 'plantas/JDI10_ST4_COLOR_50_Living_Tipo_6_Ampliado.jpg', '79 m²');
+plant('pl-79', 'Planta Ampliada 79 m² · Final 6', 'plantas/JDI10_FP2_R05_14_Final_06_Ampliada_00.jpg');
 
-// ═══ PLANTAS / pl-118 ═══
-plant('pl-118', 'Planta Finais 1 e 2 – 118 m² · 3 suítes', 'PLANTAS/Planta_118m2_Finais_1_e_2.jpg');
-plant('pl-118', 'Finais 1 e 2 – Opção Sala Ampliada – 118 m²', 'PLANTAS/Planta_118m2_Finais_1_e_2_Ampliada.jpg');
+// ═══ PLANTAS / pl-90 ═══
+plant('pl-90', 'Planta 90 m² · Final 3 · 3 suítes', 'plantas/JDI10_FP_R05_08_Final_03_00.jpg');
+render('pl-90', 'Living de 90 m²', 'plantas/JDI10_ST3_R05_25_Living_Decorado_90m.jpg', '90 m²');
+plant('pl-90', 'Planta Ampliada 90 m² · Final 3', 'plantas/JDI10_FP_12_R05_Final_03_Ampliada_01.jpg');
 
-// ═══ PLANTAS / pl-121 ═══
-plant('pl-121', 'Planta Finais 4 e 5 – 121 m² · 3 suítes', 'PLANTAS/Planta_121m2_Finais_4_e_5.jpg');
-render('pl-121', 'Living do Decorado – 121 m²', 'LIVING/Living_Decorado_121m2.jpg', '121 m²');
-plant('pl-121', 'Finais 4 e 5 – Opção Sala Ampliada – 121 m²', 'PLANTAS/Planta_121m2_Finais_4_e_5_Ampliada.jpg');
+// ═══ PLANTAS / pl-157 ═══
+plant('pl-157', 'Duplex 157 m² · PAV Inferior · 4 suítes', 'plantas/JDI10_FP3_R01_18_Apto_Duplex_Inferior_Tipo7.jpg');
+plant('pl-157', 'Duplex 157 m² · PAV Superior · 4 suítes', 'plantas/JDI10_FP3_R01_17_Apto_Duplex_Superior_Tipo7.jpg');
 
 // ═══ PLANTAS / pl-decorados ═══
-plant('pl-decorados', 'Planta Decorado – 94 m²', 'PLANTAS/Planta_Decorado_94m2.jpg');
-render('pl-decorados', 'Living do Decorado – 94 m²', 'LIVING/Living_Decorado_94m2.jpg', 'Decorado');
-plant('pl-decorados', 'Planta Decorado – 121 m²', 'PLANTAS/Planta_Decorado_121m2.jpg');
-render('pl-decorados', 'Living do Decorado – 121 m²', 'LIVING/Living_Decorado_121m2.jpg', 'Decorado');
+plant('pl-decorados', 'Planta Decorado – 58 m²', 'plantas/JDI10_FP3_R04_15_Decorado_58m_1.jpg');
+render('pl-decorados', 'Living de 58 m²', 'plantas/JDI10_ST3_R05_24_Living_Decorado_58m.jpg', 'Decorado');
+render('pl-decorados', 'Suíte 58 m²', 'plantas/JDI10_ST3_R05_26_Suite_58m.jpg', 'Decorado');
+plant('pl-decorados', 'Planta Decorado – 90 m²', 'plantas/JDI10_FP3_R04_16_Decorado_90m.jpg');
+render('pl-decorados', 'Living de 90 m²', 'plantas/JDI10_ST3_R05_25_Living_Decorado_90m.jpg', 'Decorado');
+render('pl-decorados', 'Suíte 90 m²', 'plantas/JDI10_ST3_R05_27_Suite_90m.jpg', 'Decorado');
 
 // Versão otimizada p/ o lightbox (assets/large/*.jpg, ~2560px) — os originais pesam 10–30 MB
 GALLERY_CONFIG.items.forEach(it => {

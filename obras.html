@@ -5,14 +5,14 @@
 <meta name="theme-color" content="#161819">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<title>Andamento da Obra — Square Design Residence</title>
+<title>Andamento da Obra — Art Design Residence</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
 *, *::before, *::after { box-sizing:border-box; }
 :root {
-  /* Square Design Residence — cinza e branco */
+  /* Art Design Residence — cinza e branco */
   --gold:#E6E8EA; --gold-l:#FFFFFF; --gold-d:#B8BDC1; --gold-dd:#C9CDD0;
   --bg: #161819; --surf:#1F2224; --surf2:#282C2F; --line:rgba(255,255,255,.14); --track:#2E3235;
   --ink:#FFFFFF; --muted:#C9D2F0; --tend:#8E9CCB;
@@ -144,11 +144,13 @@ body { font-family:Inter,"Helvetica Neue",Arial,"Segoe UI",system-ui,sans-serif;
 /* botão fechar no padrão das demais páginas */
 #btn-close { border:none !important; border-radius:0 !important; width:45px !important; height:45px !important; background:url(assets/close-normal.png) center/100% 100% no-repeat !important; box-shadow:none !important; color:transparent !important; font-size:0 !important; }
 #btn-close > * { display:none; }
-#btn-close:hover, #btn-close:active { background-image:url(assets/close-pressed.png) !important; }
-/* ── Square Design Residence ── */
-body { background:var(--bg) url(assets/bg.png) center/cover no-repeat fixed; }
+#btn-close:hover { background-image:url(assets/close-hover.png) !important; }
+#btn-close:active { background-image:url(assets/close-pressed.png) !important; }
+/* ── Art Design Residence ── */
+/* painel de dados mantém o fundo escuro; o logo (preto sobre branco) vai sobre uma placa branca */
+body { background:var(--bg); }
 .rsf-top, .rsf-logo { background:transparent; }
-.rsf-logo img { height:clamp(24px,2.4vw,36px); }
+.rsf-logo img { height:clamp(34px,3.2vw,52px); background:#fff; padding:6px 12px; border-radius:3px; }
 .rsf-top::after { background:linear-gradient(90deg,#FFFFFF, #D4D8DB, #BFC4C8); box-shadow:0 0 10px rgba(255,255,255,.7); }
 .rsf-hero, .rsf-card, .rsf-photo, .rsf-period, .rsf-mini > div { border-radius:4px; }
 .rsf-filters[hidden] { display:none; }
@@ -161,10 +163,10 @@ body { background:var(--bg) url(assets/bg.png) center/cover no-repeat fixed; }
 <body>
 <div class="rsf" id="painel">
   <header class="rsf-top">
-    <div class="rsf-logo"><img src="assets/logo.png" alt="Square Design Residence"></div>
+    <div class="rsf-logo"><img src="assets/logo.png" alt="Art Design Residence"></div>
     <div class="rsf-titles">
       <h1>Andamento da Obra – Situação Atual</h1>
-      <p class="rsf-sub">Square Design Residence</p>
+      <p class="rsf-sub">Art Design Residence</p>
     </div>
     <div class="rsf-filters" id="filtros">
       <div class="rsf-pick" role="group" aria-labelledby="rsf-per-lab">
@@ -184,9 +186,9 @@ body { background:var(--bg) url(assets/bg.png) center/cover no-repeat fixed; }
   <div class="rsf-body">
     <aside class="rsf-hero" id="resumo">
       <div class="rsf-hero-head"><p class="rsf-k1">Físico</p><p class="rsf-k2">Real + Tendência</p></div>
-      <div class="rsf-photo"><img id="rsf-img" src="assets/large/EXTERNAS/Fachada.jpg" alt="Perspectiva do empreendimento Square Design Residence"></div>
+      <div class="rsf-photo"><img id="rsf-img" src="assets/large/imagens/JDI10_ST1_R05_01_Fachada.jpg" alt="Perspectiva do empreendimento Art Design Residence"></div>
       <div class="rsf-hero-txt">
-        <h2 class="rsf-name">Square Design Residence</h2>
+        <h2 class="rsf-name">Art Design Residence</h2>
         <p class="rsf-per" id="rsf-per" aria-live="polite"></p>
         <div class="rsf-big"><span id="rsf-big">—</span><sup>%</sup></div>
         <div class="rsf-htrack"><div class="rsf-hfill" id="rsf-hfill"></div></div>
@@ -224,12 +226,12 @@ body { background:var(--bg) url(assets/bg.png) center/cover no-repeat fixed; }
 </div>
 
 <script>
-// Dados do Square Design Residence. Ainda não há medição: preencha os blocos abaixo (formato do histórico Eternity: obras, atividades, evolucao)
+// Dados do Art Design Residence. Ainda não há medição: preencha os blocos abaixo (formato do histórico Eternity: obras, atividades, evolucao)
 // e atualize GERADO_EM a cada medição. Enquanto estiverem vazios, a página mostra "Aguardando a primeira medição".
-const OBRA = 'Square Design Residence';
+const OBRA = 'Art Design Residence';
 const DATA = {
   obras: [
-    {"obra":"Square Design Residence","avanco_fisico":0,"eixo_max":12,"eixo_passo":2,"mes_referencia":"2026-12"}
+    {"obra":"Art Design Residence","avanco_fisico":0,"eixo_max":12,"eixo_passo":2,"mes_referencia":"2026-12"}
   ],
   atividades: [],
   evolucao: []
@@ -527,7 +529,7 @@ const GERADO_EM = '11/12/2026';
     document.querySelector('.rsf-body').querySelectorAll('.rsf-card').forEach((c) => c.remove());
     const aviso = document.createElement('section'); aviso.className = 'rsf-card rsf-nodata rsf-aviso';
     const t = document.createElement('strong'); t.textContent = 'Andamento da obra em breve';
-    aviso.append(t, document.createTextNode('Os dados de avanço físico do Square Design Residence serão publicados após a primeira medição.'));
+    aviso.append(t, document.createTextNode('Os dados de avanço físico do Art Design Residence serão publicados após a primeira medição.'));
     document.querySelector('.rsf-body').append(aviso);
     return;
   }

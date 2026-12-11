@@ -5,7 +5,7 @@ Espelha assets/ em dois destinos, sempre .jpg e com o mesmo caminho/caixa da ori
     assets/thumbs/  -> grade da galeria   (máx. 900 px,  JPEG q82)
     assets/large/   -> lightbox           (máx. 2560 px, JPEG q88)
 
-Ignora thumbs/, large/, videos/, 360/, lib/, PDFs, TIFFs e arquivos de ícone/logo.
+Ignora thumbs/, large/, video/, 360/, lib/, PDFs, TIFFs e arquivos de ícone/logo.
 (Plantas em .tif: gere antes o .jpg correspondente — ex.: ffmpeg -i x.tif -q:v 2 x.jpg)
 
 Uso:
@@ -23,7 +23,7 @@ TARGETS = [
     (os.path.join(ASSETS, 'thumbs'), 900, 82),
     (os.path.join(ASSETS, 'large'), 2560, 88),
 ]
-SKIP_DIRS = {'thumbs', 'large', 'videos', '360', 'lib'}
+SKIP_DIRS = {'thumbs', 'large', 'video', 'videos', '360', 'lib', 'obras'}
 SKIP_NAME = re.compile(r'^(bg|close|logo|voltar|proximo)', re.I)
 FORCE = '--force' in sys.argv
 

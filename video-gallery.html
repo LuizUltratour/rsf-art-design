@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Vídeos — Square Design Residence</title>
+  <title>Vídeos — Art Design Residence</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
@@ -11,15 +11,15 @@
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
     :root {
-      /* Square Design — grafite */
-      --bg:            #0F1011;
-      --surface:       #1F2224;
-      --surface-2:     #282C2F;
-      --dark:          #FFFFFF;
-      --border:        rgba(255,255,255,0.12);
-      --border-strong: rgba(255,255,255,0.28);
-      --accent:        #FFFFFF;
-      --accent-soft:   rgba(255,255,255,0.20);
+      /* Art Design Residence — branco + tinta */
+      --bg:            #FFFFFF;
+      --surface:       #F5F5F4;
+      --surface-2:     #ECECEB;
+      --dark:          #0E0E0E;
+      --border:        rgba(14,14,14,0.12);
+      --border-strong: rgba(14,14,14,0.28);
+      --accent:        #0E0E0E;
+      --accent-soft:   rgba(14,14,14,0.12);
       --font-sans:     'Inter', system-ui, sans-serif;
       --ease:          cubic-bezier(0.4, 0, 0.2, 1);
       --spring:        cubic-bezier(0.34, 1.56, 0.64, 1);
@@ -73,16 +73,16 @@
       border-radius: 6px;
       cursor: pointer;
       background: transparent;
-      color: rgba(255,255,255,0.55);
+      color: rgba(14,14,14,0.55);
       transition: background 0.2s var(--ease), color 0.2s var(--ease);
       white-space: nowrap;
     }
-    .vg-tab:hover { color: #FFFFFF; }
+    .vg-tab:hover { color: #0E0E0E; }
 
     .vg-tab.active {
       background: var(--accent);
-      color: #0F1011;
-      box-shadow: 0 3px 12px rgba(255,255,255,0.35);
+      color: #FFFFFF;
+      box-shadow: 0 3px 12px rgba(14,14,14,0.25);
     }
 
     #btn-close {
@@ -364,9 +364,9 @@
   
     #btn-close { border:none !important; border-radius:0 !important; width:45px !important; height:45px !important; background:url(assets/close-normal.png) center/100% 100% no-repeat !important; color:transparent; padding:0; backdrop-filter:none; -webkit-backdrop-filter:none; }
     #btn-close:active { background-image:url(assets/close-pressed.png) !important; }
-    @media (hover: hover) { #btn-close:hover { background:url(assets/close-pressed.png) center/100% 100% no-repeat !important; border:none !important; border-radius:0 !important; width:45px !important; height:45px !important; } }
+    @media (hover: hover) { #btn-close:hover { background:url(assets/close-hover.png) center/100% 100% no-repeat !important; border:none !important; border-radius:0 !important; width:45px !important; height:45px !important; } }
 
-    /* ── Square Design Residence ── */
+    /* ── Art Design Residence ── */
     html, body, #vg-root { background: var(--bg) url(assets/bg.png) center/cover no-repeat; }
     #tab-institucional { background: transparent; padding: 0 24px 24px; }
     #vg-header { border-bottom: none; }
@@ -382,7 +382,7 @@
   <!-- Tab: Institucional -->
   <div id="tab-institucional" class="tab-panel active" role="tabpanel">
     <video class="hero-player" data-tab="institucional"
-           src="assets/VIDEO/videoplayback.mp4"
+           src="assets/video/videoplayback.mp4"
            autoplay playsinline controls
            preload="auto">
     </video>
